@@ -1,17 +1,20 @@
 import type { LocalizedText } from '#layers/core/shared/types/localizedText'
 
-// Only the settings the public site reads (see layers/content/README.md).
-export interface SiteSettings {
-  contactEmail: string
-  /** E.164, the same number as on the Google Business Profile. */
+export interface SitePhone {
+  /** E.164; on codepedia.md, the same number as on the Google Business Profile. */
   phone: string
   /** The same number grouped for reading, shown on the site. */
   phoneDisplay: string
+}
+
+// Only the settings the public site reads (see layers/content/README.md).
+export interface SiteSettings {
+  contactEmail: string
   /**
-   * Languages whose pages show the phone. The EN pages are served only on codepedia.studio, which
-   * addresses clients abroad, so a Moldovan number is kept off them.
+   * The phone shown on each language's pages, or null to show none. The RO pages are served only on
+   * codepedia.md and the EN pages only on codepedia.studio, so each domain gets its own number.
    */
-  phoneLocales: readonly (keyof LocalizedText)[]
+  phones: Record<keyof LocalizedText, SitePhone | null>
   /** Official profiles of the studio, published as the Organization's `sameAs`. */
   socialProfiles: readonly string[]
   /** Weekly hours, schema.org day names, 24-hour HH:MM. */
@@ -22,12 +25,7 @@ export interface SiteSettings {
   copyrightYear: number
 }
 
-/** The phone to show on a page in `locale`, or null where the site does not publish it. */
-export function publicPhone(
-  settings: Pick<SiteSettings, 'phone' | 'phoneDisplay' | 'phoneLocales'>,
-  locale: string,
-): { phone: string; phoneDisplay: string } | null {
-  return (settings.phoneLocales as readonly string[]).includes(locale)
-    ? { phone: settings.phone, phoneDisplay: settings.phoneDisplay }
-    : null
+/** The phone to show on a page in `locale`, or null where the site does not publish one. */
+export function publicPhone(settings: Pick<SiteSettings, 'phones'>, locale: string): SitePhone | null {
+  return locale === 'ro' || locale === 'en' ? settings.phones[locale] : null
 }

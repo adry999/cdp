@@ -8,7 +8,7 @@ export function useSiteSettings() {
 
   return computed(() => ({
     contactEmail: SITE_SETTINGS.contactEmail,
-    // Null on the pages that do not publish the phone (see `phoneLocales`).
+    // Each language (domain) has its own number; null where none is published (see `phones`).
     phone: publicPhone(SITE_SETTINGS, locale.value)?.phone ?? null,
     phoneDisplay: publicPhone(SITE_SETTINGS, locale.value)?.phoneDisplay ?? null,
     socialProfiles: SITE_SETTINGS.socialProfiles,
