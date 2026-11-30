@@ -186,3 +186,4 @@ primește un rând aici, în același PR (regula e în `CLAUDE.md`, „Convenți
 - **#227** feat: lotul din `dev` spre `main`: #205–#216 (prin #223) și nota de sub servicii (#224).
 - **#228** docs: skill-ul `ui-ux-pro-max` (licență MIT, copiat din nextlevelbuilder/ui-ux-pro-max-skill) intră în `.claude/skills/`, iar `AGENTS.md` cere ca orice schimbare de interfață să fie verificată pe `UX_LAWS.md` și cu acest skill, cu „UX laws: OK” sau excepțiile în descrierea PR-ului. Acordul ambilor developeri: 2026-11-16.
 - **#231** docs: `docs/ADMIN.md` descrie previzualizarea draft-urilor așa cum s-a decis: doar din sesiunea de admin cu MFA, fără token în URL, deci linkul nu se trimite clienților. Merge cu #230 (implementarea, în `dev`).
+- **#235** feat: pagina statică `/gate-runner/privacy.html` (EN și RO) cu politica de confidențialitate a jocului mobil Gate Runner, cerută de magazinele de aplicații; butonul din setările jocului duce aici.
