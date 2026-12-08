@@ -87,3 +87,11 @@ describe('usesCacheKeyQuery', () => {
     }
   })
 })
+
+describe('filterCacheKeyQuery on payloads', () => {
+  it('applies the page rules to its payload', () => {
+    expect(filterCacheKeyQuery('/proiecte/_payload.json?tag=web-app&_b=abc')).toBe('/proiecte/_payload.json?tag=web-app')
+    expect(filterCacheKeyQuery('/en/work/_payload.json?r=9190&_b=abc')).toBe('/en/work/_payload.json')
+    expect(filterCacheKeyQuery('/_payload.json?utm_source=x')).toBe('/_payload.json')
+  })
+})

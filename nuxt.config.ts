@@ -280,6 +280,7 @@ export default defineNuxtConfig({
     '/icon-512.png': { headers: { 'Cache-Control': STATIC_ASSET_CACHE } },
     '/icon-maskable-512.png': { headers: { 'Cache-Control': STATIC_ASSET_CACHE } },
     '/apple-touch-icon.png': { headers: { 'Cache-Control': STATIC_ASSET_CACHE } },
+    '/manifest.json': { headers: { 'Cache-Control': STATIC_ASSET_CACHE, 'Content-Type': 'application/manifest+json' } },
     '/admin': { redirect: { to: '/admin/projects', statusCode: 302 } },
     '/admin/**': { headers: { 'Cache-Control': 'private, no-store' } },
     // The draft preview renders a case study (layers/projects): never cached, never indexed, even if the link leaks.
@@ -462,6 +463,8 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '48x48' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        // Named .json, not .webmanifest: domainRedirect treats a longer extension as a page path.
+        { rel: 'manifest', href: '/manifest.json' },
       ],
     },
   },
