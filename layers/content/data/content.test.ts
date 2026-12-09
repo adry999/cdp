@@ -33,6 +33,7 @@ describe('content data', () => {
     expect(SITE_SETTINGS.phone).toMatch(/^\+\d{8,15}$/)
     expect(SITE_SETTINGS.phoneDisplay.replace(/\s/g, '')).toBe(SITE_SETTINGS.phone)
     expect(SITE_SETTINGS.socialProfiles.every((url) => url.startsWith('https://'))).toBe(true)
+    expect(SITE_SETTINGS.clientNames.every((name) => name.trim().length > 0)).toBe(true)
     expect(SITE_SETTINGS.openingHours.opens).toMatch(/^\d{2}:\d{2}$/)
     expect(SITE_SETTINGS.openingHours.closes).toMatch(/^\d{2}:\d{2}$/)
   })

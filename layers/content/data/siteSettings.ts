@@ -10,6 +10,7 @@ export const SITE_SETTINGS: SiteSettings = {
     'https://www.instagram.com/codepediastudio/',
     'https://www.facebook.com/codepediastudio',
   ],
+  clientNames: ['Bloom', 'Startica', 'Trucker HQ', 'SwissCars.md'],
   openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
   responseTime: { ro: '1 zi lucrătoare', en: '1 working day' },
   ndaNote: {

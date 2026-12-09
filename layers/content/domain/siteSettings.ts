@@ -9,6 +9,8 @@ export interface SiteSettings {
   phoneDisplay: string
   /** Official profiles of the studio, published as the Organization's `sameAs`. */
   socialProfiles: readonly string[]
+  /** Clients shown by name on the homepage: only those whose case study is published, so they agreed to be named. */
+  clientNames: readonly string[]
   /** Weekly hours, schema.org day names, 24-hour HH:MM. */
   openingHours: { days: readonly string[]; opens: string; closes: string }
   responseTime: LocalizedText
