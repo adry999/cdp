@@ -3,8 +3,12 @@ import type { SiteSettings } from '#layers/content/domain/siteSettings'
 // Edit site settings here. Both ro and en are required for every localized field.
 export const SITE_SETTINGS: SiteSettings = {
   contactEmail: 'contact@codepedia.md',
-  phone: '+37369117329',
-  phoneDisplay: '+373 69 117 329',
+  // RO = codepedia.md, EN = codepedia.studio. EN stays null (no phone shown) until it has its own,
+  // non-Moldovan number: a Moldovan number there reads as a local-only studio.
+  phones: {
+    ro: { phone: '+37369117329', phoneDisplay: '+373 69 117 329' },
+    en: null,
+  },
   socialProfiles: [
     'https://www.linkedin.com/company/codepediastudio',
     'https://www.instagram.com/codepediastudio/',

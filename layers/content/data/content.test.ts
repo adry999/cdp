@@ -30,8 +30,13 @@ describe('content data', () => {
 
   it('has valid contact data', () => {
     expect(EMAIL_PATTERN.test(SITE_SETTINGS.contactEmail)).toBe(true)
-    expect(SITE_SETTINGS.phone).toMatch(/^\+\d{8,15}$/)
-    expect(SITE_SETTINGS.phoneDisplay.replace(/\s/g, '')).toBe(SITE_SETTINGS.phone)
+    for (const phone of Object.values(SITE_SETTINGS.phones)) {
+      if (!phone) continue
+      expect(phone.phone).toMatch(/^\+\d{8,15}$/)
+      expect(phone.phoneDisplay.replace(/\s/g, '')).toBe(phone.phone)
+    }
+    // codepedia.studio (EN) never shows a Moldovan number.
+    expect(SITE_SETTINGS.phones.en?.phone.startsWith('+373') ?? false).toBe(false)
     expect(SITE_SETTINGS.socialProfiles.every((url) => url.startsWith('https://'))).toBe(true)
     expect(SITE_SETTINGS.clientNames.every((name) => name.trim().length > 0)).toBe(true)
     expect(SITE_SETTINGS.openingHours.opens).toMatch(/^\d{2}:\d{2}$/)
