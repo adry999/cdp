@@ -9,6 +9,7 @@ const { form, isNew, isDirty, storedPublished, warnings, invalidFields, saveStat
 const { prefillStatus, prefillError, deleteError, prefillFromLink, remove } = editor
 
 const saving = computed(() => saveStatus.value === 'pending')
+const cacheStale = usePublicCacheStale()
 const statusLabel = computed(() => {
   if (saving.value) return 'Se salvează…'
   if (isDirty.value) return 'Modificări nesalvate'
@@ -31,7 +32,7 @@ useSaveShortcut(save, { enabled: () => !saving.value })
 
 <template>
   <div>
-    <AdminTopbar :title="isNew ? 'Noutate nouă' : form.title.ro || idOrSlug" :back="{ to: '/admin/news', label: 'Noutăți' }">
+    <AdminTopbar :title="isNew ? 'Noutate nouă' : form.title.ro || idOrSlug" :back="{ to: '/admin/news', label: 'Noutăți' }" :alert="saveStatus === 'error' || !!deleteError || cacheStale">
       <template #actions>
         <span class="eyebrow" :class="storedPublished ? 'text-signal-text' : 'text-muted'">{{ storedPublished ? 'Publicat' : 'Draft' }}</span>
         <span
@@ -55,6 +56,7 @@ useSaveShortcut(save, { enabled: () => !saving.value })
           :issues="saveIssues"
           :message="saveError?.message"
         />
+        <AdminCacheNotice />
         <NewsEditorSource
           v-model="form"
           :prefill-status="prefillStatus"

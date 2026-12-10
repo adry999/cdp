@@ -4,11 +4,12 @@ import { useNewsAdminList } from '#layers/news/state/useNewsAdminList'
 definePageMeta({ layout: 'admin', i18n: false })
 
 const { filter, filtered, loadError, pendingDelete, busy, actionError, confirmDelete } = await useNewsAdminList()
+const cacheStale = usePublicCacheStale()
 </script>
 
 <template>
   <div>
-    <AdminTopbar title="Noutăți">
+    <AdminTopbar title="Noutăți" :alert="!!actionError || !!loadError || cacheStale">
       <template #actions>
         <AppButton variant="ink" href="/admin/news/nou">Adaugă</AppButton>
       </template>
@@ -28,6 +29,7 @@ const { filter, filtered, loadError, pendingDelete, busy, actionError, confirmDe
       </div>
 
       <p v-if="actionError" role="alert" class="mb-4 eyebrow text-signal-text">{{ actionError.message }}</p>
+      <AdminCacheNotice class="mb-4" />
 
       <p v-if="loadError" role="alert" class="rounded border border-signal-text p-8 text-center text-signal-text">
         Lista de noutăți nu a putut fi încărcată — reîncarcă pagina. ({{ loadError.message }})
