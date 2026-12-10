@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { originForHost, toSiteOrigins } from './siteOrigins'
+import { localeSwitchHref, originForHost, toSiteOrigins } from './siteOrigins'
 
 const origins = { en: 'https://codepedia.studio', ro: 'https://codepedia.md' }
 
@@ -27,5 +27,25 @@ describe('originForHost', () => {
     expect(originForHost(origins, 'preview.example.test')).toBeUndefined()
     expect(originForHost(origins, 'evilcodepedia.md')).toBeUndefined()
     expect(originForHost(origins, undefined)).toBeUndefined()
+  })
+})
+
+describe('localeSwitchHref', () => {
+  it('links across to the other official domain', () => {
+    expect(localeSwitchHref(origins, 'codepedia.md', 'en', '/en/work/bloom')).toBe('https://codepedia.studio/en/work/bloom')
+    expect(localeSwitchHref(origins, 'codepedia.studio', 'ro', '/')).toBe('https://codepedia.md/')
+    expect(localeSwitchHref(origins, 'www.codepedia.md', 'en', '/en')).toBe('https://codepedia.studio/en')
+  })
+
+  it('keeps the path on the domain of that locale', () => {
+    expect(localeSwitchHref(origins, 'codepedia.md', 'ro', '/proiecte/bloom')).toBe('/proiecte/bloom')
+    expect(localeSwitchHref(origins, 'codepedia.studio', 'en', '/en')).toBe('/en')
+  })
+
+  it('keeps the path on any other host and on a single domain', () => {
+    expect(localeSwitchHref(origins, 'localhost:3000', 'en', '/en')).toBe('/en')
+    expect(localeSwitchHref(origins, undefined, 'ro', '/')).toBe('/')
+    const single = { en: 'https://codepedia.studio', ro: 'https://codepedia.studio' }
+    expect(localeSwitchHref(single, 'codepedia.studio', 'ro', '/')).toBe('/')
   })
 })

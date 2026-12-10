@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { localeSwitchHref, toSiteOrigins } from '#layers/core/shared/utils/siteOrigins'
+
 const { locale } = useI18n()
 const { setLocaleOverride } = useLocaleOverride()
 const localePath = useLocalePath()
@@ -6,6 +8,8 @@ const switchLocalePath = useSwitchLocalePath()
 const getRouteBaseName = useRouteBaseName()
 const route = useRoute()
 const slugs = useLocalizedSlugs()
+const origins = toSiteOrigins(useRuntimeConfig().public)
+const host = useRequestURL().host
 
 const LANGS = ['ro', 'en'] as const
 const linkClass = 'flex min-h-11 min-w-11 items-center justify-center no-underline hover:no-underline nav:min-h-8 nav:min-w-8'
@@ -22,12 +26,14 @@ onMounted(() => {
 })
 const linksReady = computed(() => !isSlugRoute.value || mounted.value)
 
+// Each language has its own official domain, so the link crosses to it (a full page load there).
 function targetFor(lang: (typeof LANGS)[number]): string {
   const baseName = getRouteBaseName(route)
-  if (slugs.value && typeof baseName === 'string') {
-    return localePath({ name: baseName, params: { slug: slugs.value[lang] }, query: route.query }, lang)
-  }
-  return switchLocalePath(lang)
+  const path =
+    slugs.value && typeof baseName === 'string'
+      ? localePath({ name: baseName, params: { slug: slugs.value[lang] }, query: route.query }, lang)
+      : switchLocalePath(lang)
+  return localeSwitchHref(origins, host, lang, path)
 }
 </script>
 

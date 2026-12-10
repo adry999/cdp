@@ -18,3 +18,11 @@ export function originForHost(origins: SiteOrigins, host: string | null | undefi
   const normalized = host.toLowerCase().replace(/^www\./, '')
   return [origins.en, origins.ro].find((origin) => new URL(origin).host.replace(/^www\./, '') === normalized)
 }
+
+/** Where the language switch sends `path` of `locale`: across to that locale's official domain when the visitor
+ * is on the other official domain, otherwise the path itself (one domain, a preview URL, localhost). */
+export function localeSwitchHref(origins: SiteOrigins, host: string | null | undefined, locale: keyof SiteOrigins, path: string): string {
+  if (origins.ro === origins.en) return path
+  const current = originForHost(origins, host)
+  return current && current !== origins[locale] ? `${origins[locale]}${path}` : path
+}

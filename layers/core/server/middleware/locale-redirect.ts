@@ -1,4 +1,6 @@
 import { LOCALE_ENTRY_VARY } from '#layers/core/server/utils/localeEntryHeaders'
+import { getSiteOrigins } from '#layers/core/server/utils/getSiteUrl'
+import { originForHost } from '#layers/core/shared/utils/siteOrigins'
 import { LOCALE_COOKIE_NAME, isCrawler, resolveLocale } from '#layers/core/shared/utils/resolveLocale'
 
 export default defineEventHandler((event) => {
@@ -8,10 +10,14 @@ export default defineEventHandler((event) => {
   const userAgent = getHeader(event, 'user-agent')
   if (isCrawler(userAgent)) return
 
-  const cookieLocale = getCookie(event, LOCALE_COOKIE_NAME)
+  const host = getHeader(event, 'host')
+  // On an official domain the domain is the language: the switch links across domains, and a cookie
+  // left on one domain would otherwise bounce the visitor between the two home pages.
+  const origins = getSiteOrigins(event)
+  const onOfficialDomain = origins.ro !== origins.en && originForHost(origins, host) !== undefined
+  const cookieLocale = onOfficialDomain ? null : getCookie(event, LOCALE_COOKIE_NAME)
   // Production sits behind Cloudflare, which sets cf-ipcountry.
   const geoCountry = getHeader(event, 'cf-ipcountry')
-  const host = getHeader(event, 'host')
 
   const target = resolveLocale({ cookieLocale, geoCountry, host })
   const current = pathname === '/en' ? 'en' : 'ro'
