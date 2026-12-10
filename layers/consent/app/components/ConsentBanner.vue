@@ -83,7 +83,8 @@ function save() {
             @click="customizing = true"
           >{{ t('cookieBanner.customize') }}</AppButton>
           <AppButton variant="outline" type="button" :class="outlineButtonClass" @click="rejectAll">{{ t('cookieBanner.rejectAll') }}</AppButton>
-          <AppButton variant="ink" type="button" :class="inkButtonClass" @click="acceptAll">{{ t('cookieBanner.acceptAll') }}</AppButton>
+          <!-- Outline like "Necessary only": both choices carry the same weight (prototype, GDPR). -->
+          <AppButton variant="outline" type="button" :class="outlineButtonClass" @click="acceptAll">{{ t('cookieBanner.acceptAll') }}</AppButton>
         </div>
 
         <!-- Below sm: one full-width row per category, then Back | Save; unchecked + Save is the refusal. -->
