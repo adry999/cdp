@@ -9,6 +9,16 @@ import { useQualifierDialog } from '#layers/qualifier/state/useQualifierDialog'
 
 export const QUALIFIER_TOTAL_STEPS = 3
 
+function emptyContact(): QualifierContactPayload {
+  return { name: '', email: '', handle: '', notes: '', website: '' }
+}
+
+// What the visitor typed survives Back, Esc and a click on the backdrop for as long as the page is
+// open (UX_LAWS: fields never empty themselves); it is cleared only after a successful send.
+export function useQualifierContactDraft() {
+  return useState<QualifierContactPayload>('qualifier:contact-draft', emptyContact)
+}
+
 export function useQualifierFlow() {
   const { isOpen, initialStage, close } = useQualifierDialog()
   const { locale } = useI18n()
@@ -16,17 +26,18 @@ export function useQualifierFlow() {
 
   const step = ref(1)
   const direction = ref<1 | -1>(1)
-  const stage = ref<StageId | ''>('')
-  const budget = ref<QualifierBudgetKey | ''>('')
+  const stage = useState<StageId | ''>('qualifier:stage', () => '')
+  const budget = useState<QualifierBudgetKey | ''>('qualifier:budget', () => '')
+  const contactDraft = useQualifierContactDraft()
   const status = ref<AsyncStatus>('idle')
   const error = ref<AppError | null>(null)
 
   function reset() {
     step.value = 1
     direction.value = 1
-    // A caller (the homepage growth timeline) may have named a stage to land on.
-    stage.value = initialStage.value
-    budget.value = ''
+    // A caller (the homepage growth timeline) may have named a stage to land on; otherwise the
+    // earlier choices stay selected.
+    if (initialStage.value) stage.value = initialStage.value
     status.value = 'idle'
     error.value = null
   }
@@ -48,6 +59,9 @@ export function useQualifierFlow() {
     try {
       await postQualification({ ...payload, stage: stage.value, budget: budget.value, lang: locale.value, page: route.fullPath }, turnstileToken)
       status.value = 'success'
+      stage.value = ''
+      budget.value = ''
+      contactDraft.value = emptyContact()
     } catch (caught) {
       error.value = toAppError(caught)
       status.value = 'error'

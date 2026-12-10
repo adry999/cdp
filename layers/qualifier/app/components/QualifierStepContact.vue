@@ -6,6 +6,7 @@ import {
 } from '#layers/qualifier/domain/routing'
 import type { StageId } from '#layers/core/shared/types/service-stage'
 import type { QualifierContactPayload } from '#layers/qualifier/domain/qualification'
+import { useQualifierContactDraft } from '#layers/qualifier/state/useQualifierFlow'
 
 const props = defineProps<{
   stage: StageId
@@ -31,13 +32,7 @@ const localePath = useLocalePath()
 const route = computed(() => resolveRoute(props.stage, props.budget))
 const offer = computed(() => offerKey(props.stage, route.value))
 
-const form = reactive<QualifierContactPayload>({
-  name: '',
-  email: '',
-  handle: '',
-  notes: '',
-  website: '',
-})
+const form = useQualifierContactDraft().value
 
 const fieldErrors = reactive<{ name?: string; email?: string }>({})
 
@@ -153,8 +148,9 @@ async function handleSubmit() {
 
     <p class="text-xs text-muted">
       {{ t('home.contact.form.privacyNotice') }}
-      <NuxtLink :to="localePath('confidentialitate')" class="text-ink underline">
-        {{ t('home.contact.form.privacyNoticeLink') }}
+      <!-- New tab: following it in place would change the page under the open dialog. -->
+      <NuxtLink :to="localePath('confidentialitate')" target="_blank" rel="noopener" class="tap-y-inline text-ink underline">
+        {{ t('home.contact.form.privacyNoticeLink') }}<span class="sr-only"> {{ t('a11y.newTab') }}</span>
       </NuxtLink>
     </p>
 
