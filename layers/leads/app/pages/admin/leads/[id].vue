@@ -39,8 +39,12 @@ const notesLabel = computed(() => {
   <div v-if="lead">
     <AdminTopbar :title="lead.name" :back="{ to: lead.archived_at ? '/admin/leads?view=archived' : '/admin/leads', label: 'Solicitări' }">
       <template #actions>
-        <AppButton :href="`mailto:${encodeURIComponent(lead.email)}?subject=${encodeURIComponent('Re: solicitarea ta pe CODEPEDIA')}`" variant="ink">
+        <AppButton v-if="lead.email" :href="`mailto:${encodeURIComponent(lead.email)}?subject=${encodeURIComponent('Re: solicitarea ta pe CODEPEDIA')}`" variant="ink">
           Răspunde
+        </AppButton>
+        <!-- The -10% offer card may leave only a phone number. -->
+        <AppButton v-else-if="lead.phone" :href="`tel:${lead.phone}`" variant="ink">
+          Sună
         </AppButton>
       </template>
     </AdminTopbar>
@@ -55,7 +59,14 @@ const notesLabel = computed(() => {
             </div>
             <div>
               <div class="eyebrow text-muted">Email</div>
-              <div class="mt-1 break-all text-[15px]"><a :href="`mailto:${encodeURIComponent(lead.email)}`" class="tap-y">{{ lead.email }}</a></div>
+              <div class="mt-1 break-all text-[15px]">
+                <a v-if="lead.email" :href="`mailto:${encodeURIComponent(lead.email)}`" class="tap-y">{{ lead.email }}</a>
+                <template v-else>—</template>
+              </div>
+            </div>
+            <div v-if="lead.phone">
+              <div class="eyebrow text-muted">Telefon</div>
+              <div class="mt-1 break-all text-[15px]"><a :href="`tel:${lead.phone}`" class="tap-y">{{ lead.phone }}</a></div>
             </div>
             <div>
               <div class="eyebrow text-muted">Companie</div>

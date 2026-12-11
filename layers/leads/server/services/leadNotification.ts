@@ -6,8 +6,8 @@ export interface TeamNotification {
   fields: EmailField[]
   /** What the visitor wrote, quoted under the fields. */
   message: { label: string; text: string }
-  /** The visitor's address: replying to the notification answers them directly. */
-  replyTo: string
+  /** The visitor's address: replying to the notification answers them directly. Absent when they left only a phone number. */
+  replyTo?: string
 }
 
 export type TeamNotifier = (notification: TeamNotification) => Promise<'sent' | 'skipped'>
