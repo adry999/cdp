@@ -142,7 +142,7 @@ export type Database = {
           budget: string | null
           company: string | null
           created_at: string
-          email: string
+          email: string | null
           id: string
           lang: string
           last_activity_at: string
@@ -150,6 +150,7 @@ export type Database = {
           name: string
           notes: string | null
           page: string | null
+          phone: string | null
           referrer: string | null
           service: string | null
           source: string | null
@@ -162,7 +163,7 @@ export type Database = {
           budget?: string | null
           company?: string | null
           created_at?: string
-          email: string
+          email?: string | null
           id?: string
           lang?: string
           last_activity_at?: string
@@ -170,6 +171,7 @@ export type Database = {
           name: string
           notes?: string | null
           page?: string | null
+          phone?: string | null
           referrer?: string | null
           service?: string | null
           source?: string | null
@@ -182,7 +184,7 @@ export type Database = {
           budget?: string | null
           company?: string | null
           created_at?: string
-          email?: string
+          email?: string | null
           id?: string
           lang?: string
           last_activity_at?: string
@@ -190,6 +192,7 @@ export type Database = {
           name?: string
           notes?: string | null
           page?: string | null
+          phone?: string | null
           referrer?: string | null
           service?: string | null
           source?: string | null
@@ -269,6 +272,24 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      offer_events: {
+        Row: {
+          created_at: string
+          id: number
+          kind: string
+        }
+        Insert: {
+          created_at?: string
+          id?: never
+          kind: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          kind?: string
+        }
+        Relationships: []
       }
       process_steps: {
         Row: {

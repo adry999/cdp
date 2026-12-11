@@ -738,5 +738,25 @@
     "projects": "Projects",
     "allProjects": "All",
     "links": "Links"
+  },
+  "offer": {
+    "eyebrow": "Offer",
+    "title": "10% off any service",
+    "text": "Leave your phone or email and get the discount code right away.",
+    "contactLabel": "Phone or email",
+    "consent": "I agree to be contacted and to the processing of my data, under the",
+    "privacyLink": "privacy policy",
+    "submit": "Get the code",
+    "submitting": "Sending…",
+    "close": "Close the offer",
+    "errorRequired": "Enter a phone number or an email.",
+    "errorContact": "Enter a valid email or a phone number (at least 7 digits).",
+    "errorConsent": "Tick the consent box to get the code.",
+    "error": "We couldn't send it. Try again or write to us:",
+    "errorRateLimited": "Too many attempts. Try again in a few minutes or write to us:",
+    "successTitle": "Your discount code:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "successText": "Mention it when you write to us or when we discuss the project. We'll be in touch soon."
   }
 }

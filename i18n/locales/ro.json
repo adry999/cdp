@@ -738,5 +738,25 @@
     "projects": "Proiecte",
     "allProjects": "Toate",
     "links": "Linkuri"
+  },
+  "offer": {
+    "eyebrow": "Ofertă",
+    "title": "-10% la orice serviciu",
+    "text": "Lasă telefonul sau emailul și primești pe loc codul de reducere.",
+    "contactLabel": "Telefon sau email",
+    "consent": "Sunt de acord să fiu contactat și cu prelucrarea datelor, conform",
+    "privacyLink": "politicii de confidențialitate",
+    "submit": "Primește codul",
+    "submitting": "Se trimite…",
+    "close": "Închide oferta",
+    "errorRequired": "Scrie un telefon sau un email.",
+    "errorContact": "Scrie un email valid sau un telefon (cel puțin 7 cifre).",
+    "errorConsent": "Bifează acordul ca să primești codul.",
+    "error": "Nu am putut trimite. Încearcă din nou sau scrie-ne:",
+    "errorRateLimited": "Prea multe încercări. Încearcă peste câteva minute sau scrie-ne:",
+    "successTitle": "Codul tău de reducere:",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "successText": "Menționează-l când ne scrii sau când discutăm proiectul. Te vom contacta în curând."
   }
 }
