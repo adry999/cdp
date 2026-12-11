@@ -88,7 +88,6 @@
         "stackValue": "React (Next.js), Vue (Nuxt.js), C# / .NET Core, Node.js, Python (FastAPI), PostgreSQL, Supabase, n8n, LLM pipelines"
       }
     },
-    "servicesToggle": "Deschide meniul Servicii",
     "services": {
       "sectionLabel": "Servicii",
       "title": "De unde ai vrea să începem munca? Vezi fiecare etapă.",
@@ -273,8 +272,7 @@
           "title": "Comunicare tehnică directă",
           "body": "Fără manageri de proiect care îngreunează procesul. Discuți strategii și soluții direct cu inginerul responsabil de succesul produsului tău."
         }
-      },
-      "cta": "Discută cu un inginer"
+      }
     },
     "faq": {
       "sectionLabel": "Întrebări"

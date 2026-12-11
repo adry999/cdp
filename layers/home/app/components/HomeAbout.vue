@@ -16,7 +16,7 @@ const { el: gridEl, isVisible, armed } = useReveal({ threshold: 0.1, once: true 
       {{ t('home.about.lead') }}
     </p>
 
-    <div ref="gridEl" class="mt-[clamp(32px,4vw,52px)] grid grid-cols-1 gap-6 md:grid-cols-3">
+    <div ref="gridEl" class="mt-[clamp(32px,4vw,52px)] grid grid-fit-safe-240 gap-6">
       <article
         v-for="(pillar, i) in pillars"
         :key="pillar.id"

@@ -160,7 +160,7 @@ async function handleSubmit() {
 
     <LeadsSendFailure v-if="error" :message="t('home.contact.form.error')" />
 
-    <div class="flex items-center justify-between">
+    <div class="flex flex-wrap items-center justify-between gap-3">
       <AppButton variant="outline" type="button" :aria-disabled="submitting ? 'true' : undefined" @click="goBack">
         {{ t('qualifier.back') }}
       </AppButton>

@@ -51,7 +51,7 @@ const showUpdated = computed(() => props.post.updated !== props.post.date)
       </template>
       <BlogToc v-if="post.toc.length" :post="post" class="mb-8 border-b border-hairline pb-6 nav:hidden!" />
       <BlogBody :blocks="post.blocks" :post-slug="blogSlug(post.path)" :service="post.service" />
-      <BlogPostLinks class="max-w-[70ch]" :post="post" />
+      <BlogPostLinks class="max-w-[58ch]" :post="post" />
     </SiteSection>
 
     <BlogRelated :posts="post.related" />
