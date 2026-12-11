@@ -175,6 +175,8 @@ export default defineNuxtConfig({
     originSecret: process.env.NUXT_ORIGIN_SECRET || '',
     // Cloudflare Turnstile on the public forms (/api/leads, /api/contact). Unset = no check, no widget.
     turnstileSecretKey: process.env.NUXT_TURNSTILE_SECRET_KEY || '',
+    // The -10% offer code (layers/offer), shown only after the visitor leaves a phone or email. Server-only, so it isn't in the page source.
+    offerCode: process.env.NUXT_OFFER_CODE || '',
     // Sitemap <lastmod> of the static pages (YYYY-MM-DD): they only change with a deploy.
     buildDate: new Date().toISOString().slice(0, 10),
     // Cloudflare R2 (S3 API) credentials for the admin media endpoints in layers/projects. Server-only.
@@ -196,6 +198,8 @@ export default defineNuxtConfig({
       noindex: process.env.NUXT_PUBLIC_NOINDEX === 'true',
       grantsEnabled: process.env.NUXT_PUBLIC_GRANTS_ENABLED === 'true',
       turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || '',
+      // Shows the -10% offer card (layers/offer). It also needs NUXT_OFFER_CODE, or the card's form gets 404.
+      offerEnabled: process.env.NUXT_PUBLIC_OFFER_ENABLED === 'true',
     },
   },
 

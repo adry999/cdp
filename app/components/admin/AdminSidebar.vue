@@ -12,6 +12,7 @@ const navItems = [
   { label: 'Hero', to: '/admin/hero' },
   { label: 'Solicitări', to: '/admin/leads' },
   { label: 'Cărți de vizită', to: '/admin/card' },
+  { label: 'Ofertă -10%', to: '/admin/offer' },
 ] as const
 
 function isActive(to: string) {

@@ -5,6 +5,7 @@ const { t } = useI18n()
 const { isQualifierEnabled } = useQualifierAvailability()
 // The full-screen mobile menu covers the page; keep its content out of reach of screen readers and the keyboard.
 const menuOpen = useMobileMenuOpen()
+const { offerEnabled } = useRuntimeConfig().public
 </script>
 
 <template>
@@ -19,5 +20,6 @@ const menuOpen = useMobileMenuOpen()
     <SiteFooter :inert="menuOpen" />
     <LazyQualifierModalHost v-if="isQualifierEnabled" />
     <LazyLeadsContactModalHost v-else />
+    <LazyOfferCard v-if="offerEnabled" />
   </div>
 </template>

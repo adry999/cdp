@@ -40,7 +40,7 @@ const STATUS_CLASS: Record<string, string> = {
         <div class="hidden pb-2 eyebrow-sm text-muted nav:col-span-full nav:grid nav:grid-cols-subgrid" aria-hidden="true">
           <span>Data</span>
           <span>Nume / Companie</span>
-          <span>Email</span>
+          <span>Email / Telefon</span>
           <span>Buget / Serviciu · Etapă</span>
           <span class="hidden xl:block">Mesaj</span>
           <span>Stare</span>
@@ -59,7 +59,7 @@ const STATUS_CLASS: Record<string, string> = {
             <div class="truncate text-ink">{{ lead.name }}</div>
             <div v-if="lead.company" class="truncate text-[13px]">{{ lead.company }}</div>
           </div>
-          <div class="order-3 min-w-0 truncate nav:order-none">{{ lead.email }}</div>
+          <div class="order-3 min-w-0 truncate nav:order-none">{{ lead.email ?? lead.phone }}</div>
           <div class="order-4 min-w-0 nav:order-none nav:max-w-[200px]">
             <div class="truncate">{{ leadBudgetLabel(lead.budget) }}</div>
             <div v-if="leadServiceStage(lead.service, lead.stage)" class="truncate text-[13px]">
