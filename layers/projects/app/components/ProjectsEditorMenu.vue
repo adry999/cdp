@@ -19,13 +19,15 @@ const serviceId = useId()
           <select
             :id="serviceId"
             v-model="form.serviceTag"
-            class="mt-2 w-full border border-muted bg-paper px-3 py-2 focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            class="mt-2 w-full rounded border border-muted bg-paper px-3 py-2.5 text-base nav:text-[15px] focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            :aria-describedby="`${serviceId}-hint`"
           >
             <option :value="null">—</option>
             <option v-for="tag in SERVICE_TAG_IDS" :key="tag" :value="tag">
               {{ tag }}
             </option>
           </select>
+          <p :id="`${serviceId}-hint`" class="m-0 mt-1.5 text-[13px] text-muted">Studiile de caz asociate pe pagina serviciului.</p>
         </div>
         <fieldset class="m-0 min-w-0 border-0 p-0">
           <legend class="p-0 eyebrow text-muted">Apare în meniu la</legend>
