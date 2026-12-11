@@ -4,7 +4,7 @@ Puntea dintre sesiunile Claude Code (regula „cloud întâi” din `CLAUDE.md`)
 cloud; sesiunile locale lucrează doar la nevoie. O sesiune care începe sau termină o sarcină
 actualizează acest fișier în PR-ul sarcinii.
 
-Actualizat: 2026-12-10.
+Actualizat: 2026-12-11.
 
 ## In progress
 
@@ -13,8 +13,8 @@ Actualizat: 2026-12-10.
 | Lotul din `dev` spre `main` (#226–#238) | local | `release/dev-to-main`, #239 → `main` | `ci` verde, `e2e` roșu (secretul CI, mai jos) |
 | Worktree-urile doar în `wt/<sarcina>` (skill `project-conventions`) | local | `docs/worktree-layout`, #237 → `main` | `ci` verde, `e2e` roșu (secretul CI) |
 | Alertele Dependabot | local | — | în lucru; pe `dev` rămân `cross-spawn` (critical), `tar`, `ws` (din cauza lui apar `@nuxt/content` și `socket.io-client`), `vue-i18n` și `@intlify/*`, `minimatch`, `terser` |
-| Cache fără parametrii străini din URL, `security.txt`, manifest, comutator de limbă | cloud | `branch/blissful-franklin-fej6af`, #236 → `dev`, draft | `ci` verde, `e2e` roșu (secretul CI). Comutatorul de limbă se suprapune cu #241: unul din cele două renunță la partea lui |
-| Comutatorul de limbă duce pe domeniul limbii | local | `fix/locale-switch-domains`, #241 → `dev` | `ci` verde, `e2e` roșu (secretul CI) |
+| Cache fără parametrii străini din URL, `security.txt`, manifest, comutator de limbă | cloud | `branch/blissful-franklin-fej6af`, #236 → `dev`, draft | `ci` verde, `e2e` roșu (secretul CI). Păstrează comutatorul de limbă (decizia proprietarului, 2026-12-11) |
+| `/en` de pe `.md` face 301 spre `.studio`; cookie-ul nu mai decide acasă pe domeniile oficiale | local | `fix/locale-switch-domains`, #241 → `dev` | `ci` verde, `e2e` roșu (secretul CI). De scos comutatorul de limbă, care rămâne în #236 |
 | Dovezi în hero (clienți, preț) | local | `feat/home-proof`, #240 → `dev` | `ci` verde, `e2e` roșu (secretul CI) |
 | Lotul din auditul de design | local | `fix/design-audit-batch`, #242 → `dev` | CI în curs |
 | Politica de confidențialitate Gate Runner | adry999 | `feat/gate-runner-privacy`, #235 → `dev` | `ci` verde, `e2e` roșu (secretul CI) |
