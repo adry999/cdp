@@ -88,7 +88,6 @@
         "stackValue": "React (Next.js), Vue (Nuxt.js), C# / .NET Core, Node.js, Python (FastAPI), PostgreSQL, Supabase, n8n, LLM pipelines"
       }
     },
-    "servicesToggle": "Open the Services menu",
     "services": {
       "sectionLabel": "Services",
       "title": "Where do you want to start? See each stage.",
@@ -273,8 +272,7 @@
           "title": "Direct technical communication",
           "body": "No account managers slowing down the process. You discuss strategies and engineering decisions directly with the person building your product."
         }
-      },
-      "cta": "Talk to an engineer"
+      }
     },
     "faq": {
       "sectionLabel": "Questions"

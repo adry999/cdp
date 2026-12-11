@@ -28,7 +28,7 @@ const { el: sectionEl, isVisible: drawn, armed } = useReveal({ once: true })
     </h2>
     <p class="mb-0 mt-4 max-w-[62ch] text-base text-muted">{{ t('home.stack.subtitle') }}</p>
 
-    <div ref="sectionEl" class="mt-[clamp(28px,3vw,40px)] grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div ref="sectionEl" class="mt-[clamp(28px,3vw,40px)] grid grid-fit-safe-340 gap-6">
       <article
         v-for="(card, i) in cards"
         :key="card.id"

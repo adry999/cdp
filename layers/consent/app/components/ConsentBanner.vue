@@ -51,6 +51,7 @@ function save() {
       v-if="showBanner && !menuOpen"
       role="region"
       :aria-label="t('cookieBanner.label')"
+      aria-describedby="cookie-banner-message"
       class="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-paper px-gutter py-2 sm:py-5"
     >
       <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-2 sm:gap-4">
@@ -90,11 +91,11 @@ function save() {
         <!-- Below sm: one full-width row per category, then Back | Save; unchecked + Save is the refusal. -->
         <div v-else class="flex w-full flex-col sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm sm:gap-2">
-            <input ref="firstCheckbox" v-model="draft.analytics" type="checkbox" class="accent-ink">
+            <input ref="firstCheckbox" v-model="draft.analytics" type="checkbox" class="h-4 w-4 accent-ink">
             {{ t('cookieBanner.analyticsLabel') }}
           </label>
           <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm sm:gap-2">
-            <input v-model="draft.marketing" type="checkbox" class="accent-ink">
+            <input v-model="draft.marketing" type="checkbox" class="h-4 w-4 accent-ink">
             {{ t('cookieBanner.marketingLabel') }}
           </label>
           <div class="mt-1 grid grid-cols-2 gap-2 sm:contents">
