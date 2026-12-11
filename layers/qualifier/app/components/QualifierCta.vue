@@ -11,8 +11,10 @@ const props = withDefaults(
     service?: ServiceTagId
     /** Makes the button a plain link to this target when the qualifier is off. */
     fallbackHref?: string
+    /** Passed to AppButton: the button sits on a `bg-inverse` section. */
+    inverted?: boolean
   }>(),
-  { variant: 'ink', stage: undefined, service: undefined, fallbackHref: undefined },
+  { variant: 'ink', stage: undefined, service: undefined, fallbackHref: undefined, inverted: false },
 )
 
 const nuxtApp = useNuxtApp()
@@ -29,16 +31,16 @@ function openContact(event: MouseEvent) {
 </script>
 
 <template>
-  <AppButton v-if="isQualifierEnabled" :variant="variant" @click="open">
+  <AppButton v-if="isQualifierEnabled" :variant="variant" :inverted="inverted" @click="open">
     <slot />
   </AppButton>
-  <AppButton v-else-if="fallbackHref" :variant="variant" :href="fallbackHref">
+  <AppButton v-else-if="fallbackHref" :variant="variant" :inverted="inverted" :href="fallbackHref">
     <slot />
   </AppButton>
   <!-- Off the homepage and /contact a click opens the contact dialog in place; the href is the no-JS path. -->
   <AppButton
     v-else
-    :variant="variant"
+    :variant="variant" :inverted="inverted"
     :href="contact.href.value"
     :aria-haspopup="contact.opensDialog.value ? 'dialog' : undefined"
     @click.capture="openContact"

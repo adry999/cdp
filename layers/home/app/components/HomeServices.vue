@@ -202,7 +202,7 @@ function startAt(id: StageId) {
         <AppButton variant="signal" :href="grantsHref">{{ t('home.services.grants.cta') }}</AppButton>
         <NuxtLink
           :to="grantsContact"
-          class="eyebrow text-ink underline decoration-signal underline-offset-4 hover:text-signal-text"
+          class="tap-y eyebrow text-ink underline decoration-signal underline-offset-4 hover:text-signal-text"
         >
           {{ t('home.services.grants.contact') }}
         </NuxtLink>
