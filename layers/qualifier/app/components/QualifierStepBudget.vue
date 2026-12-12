@@ -31,7 +31,7 @@ const { t } = useI18n()
       </div>
     </fieldset>
 
-    <div class="mt-6 flex items-center justify-between">
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
       <AppButton variant="outline" @click="emit('back')">{{ t('qualifier.back') }}</AppButton>
       <AppButton variant="ink" :disabled="!props.modelValue" @click="emit('next')">
         {{ t('qualifier.next') }}

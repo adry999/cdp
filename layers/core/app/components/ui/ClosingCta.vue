@@ -18,6 +18,7 @@ const contact = useContactTrigger()
     <div class="mt-7">
       <AppButton
         variant="signal"
+        inverted
         :href="contact.href.value"
         :aria-haspopup="contact.opensDialog.value ? 'dialog' : undefined"
         @click.capture="contact.open($event)"

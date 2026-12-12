@@ -35,7 +35,7 @@ async function handleSubmit() {
 
 <template>
   <div>
-    <AdminTopbar title="Cont" />
+    <AdminTopbar title="Cont" :alert="!!error" />
 
     <div class="flex-1 overflow-y-auto px-6 py-6">
       <p class="eyebrow text-muted">Email</p>

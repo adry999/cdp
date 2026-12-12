@@ -11,8 +11,8 @@ const LOCALIZED_FEED = /^\/(?:en\/)?blog\/rss\.xml$/
 /**
  * Where a request for a page should go so each page is only served on its language's official domain:
  * Romanian paths on the RO domain, `/en/...` paths on the EN domain (also from `www.`). Null when the
- * request already is on the right domain, for any other host (preview URL, localhost) and for the two
- * home pages, which locale-redirect decides.
+ * request already is on the right domain, for any other host (preview URL, localhost) and for `/`, which
+ * locale-redirect decides (the EN domain's `/` goes to its own `/en`). `/en` on the RO domain is an English page.
  */
 export function domainRedirectTarget(input: {
   origins: SiteOrigins
@@ -22,9 +22,9 @@ export function domainRedirectTarget(input: {
 }): string | null {
   const { origins, host, pathname, search } = input
   if (!host || origins.ro === origins.en || !originForHost(origins, host)) return null
-  if (pathname === '/' || pathname === '/en' || (NOT_A_PAGE.test(pathname) && !LOCALIZED_FEED.test(pathname))) return null
+  if (pathname === '/' || (NOT_A_PAGE.test(pathname) && !LOCALIZED_FEED.test(pathname))) return null
 
-  const official = origins[pathname.startsWith('/en/') ? 'en' : 'ro']
+  const official = origins[pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ro']
   if (host.toLowerCase() === new URL(official).host) return null
   return `${official}${withoutTrailingSlash(pathname) ?? pathname}${search}`
 }

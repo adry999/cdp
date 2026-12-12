@@ -12,6 +12,7 @@ export function useSiteSettings() {
     phone: publicPhone(SITE_SETTINGS, locale.value)?.phone ?? null,
     phoneDisplay: publicPhone(SITE_SETTINGS, locale.value)?.phoneDisplay ?? null,
     socialProfiles: SITE_SETTINGS.socialProfiles,
+    clientNames: SITE_SETTINGS.clientNames,
     openingHours: SITE_SETTINGS.openingHours,
     responseTime: pick(SITE_SETTINGS.responseTime.ro, SITE_SETTINGS.responseTime.en, locale.value),
     ndaNote: pick(SITE_SETTINGS.ndaNote.ro, SITE_SETTINGS.ndaNote.en, locale.value),

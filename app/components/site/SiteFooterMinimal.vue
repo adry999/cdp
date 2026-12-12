@@ -17,10 +17,10 @@ const settings = useSiteSettings()
         <img src="/brand/codepedia-mark-inverse.svg" alt="" width="19" height="12" class="hidden h-3 w-auto opacity-50 dark:block">
         {{ settings.footerLine }}
       </span>
-      <NuxtLink :to="localePath('confidentialitate')" class="text-muted no-underline hover:text-ink hover:no-underline">
+      <NuxtLink :to="localePath('confidentialitate')" class="tap-y text-muted no-underline hover:text-ink hover:no-underline">
         {{ t('footer.privacy') }}
       </NuxtLink>
-      <button type="button" class="cursor-pointer border-0 bg-transparent p-0 eyebrow-sm text-muted hover:text-ink" @click="openSettings">
+      <button type="button" class="tap-y cursor-pointer border-0 bg-transparent p-0 eyebrow-sm text-muted hover:text-ink" @click="openSettings">
         {{ t('footer.cookieSettings') }}
       </button>
       <span>© {{ settings.copyrightYear }}</span>
