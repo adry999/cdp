@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { originForHost, toSiteOrigins } from './siteOrigins'
+import { localeLinkHref, originForHost, toSiteOrigins } from './siteOrigins'
 
 const origins = { en: 'https://codepedia.studio', ro: 'https://codepedia.md' }
 
@@ -27,5 +27,19 @@ describe('originForHost', () => {
     expect(originForHost(origins, 'preview.example.test')).toBeUndefined()
     expect(originForHost(origins, 'evilcodepedia.md')).toBeUndefined()
     expect(originForHost(origins, undefined)).toBeUndefined()
+  })
+})
+
+describe('localeLinkHref', () => {
+  it('points at the other official domain when the locale lives there', () => {
+    expect(localeLinkHref(origins, 'codepedia.studio', 'ro', '/proiecte?tag=web-app')).toBe('https://codepedia.md/proiecte?tag=web-app')
+    expect(localeLinkHref(origins, 'codepedia.md', 'en', '/en/work')).toBe('https://codepedia.studio/en/work')
+  })
+
+  it('stays relative on the same domain, on other hosts and with a single origin', () => {
+    expect(localeLinkHref(origins, 'codepedia.md', 'ro', '/proiecte')).toBe('/proiecte')
+    expect(localeLinkHref(origins, 'localhost:3000', 'ro', '/proiecte')).toBe('/proiecte')
+    const single = { en: 'http://localhost:3000', ro: 'http://localhost:3000' }
+    expect(localeLinkHref(single, 'localhost:3000', 'en', '/en')).toBe('/en')
   })
 })
