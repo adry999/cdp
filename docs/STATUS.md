@@ -13,11 +13,15 @@ Actualizat: 2026-12-21.
 | Oferta -10% cu captare de lead-uri și statistici | cloud | `feat/offer-discount`, #244 → `dev`, draft | `ci` verde, `e2e` roșu (secretul CI) |
 | Cache fără parametrii străini din URL, `security.txt`, manifest, comutator de limbă | cloud | `branch/blissful-franklin-fej6af`, #236 → `dev`, draft | `ci` verde, `e2e` roșu (secretul CI). Păstrează comutatorul de limbă (decizia proprietarului, 2026-12-11) |
 | Politica de confidențialitate Gate Runner | adry999 | `feat/gate-runner-privacy`, #235 → `dev` | `ci` verde, `e2e` roșu (secretul CI); ultima rulare 2026-11-30 |
-| Fiabilitate: Turnstile obligatoriu în producție, respingere ieftină a scanerelor, gardă pe `/_ipx`, salvare sau email | local | `fix/reliability`, fără PR | WIP salvat 2026-12-21 din `wt/reliability` (necomis din 2026-11-05); netestat, pornește din #188, cere rebase pe `main` și decizia proprietarului |
+| Fiabilitate: Turnstile obligatoriu în producție, `/api/health` semnalează cheile lipsă, răspuns ieftin la scanere și la variante `/_ipx` necerute, salvare sau email | local | `fix/reliability`, #247 → `dev`, draft | `ci` verde, `e2e` în curs (va pica pe secretul CI). Necomis din 2026-11-05, salvat și adus la zi cu `main` pe 2026-12-21; testele unitare atinse 48/48. **Nu intră până nu sunt setate variabilele Turnstile pe Hostinger** (altfel ambele formulare răspund 503) |
 | Acest fișier și regula „cloud întâi” | cloud | `docs/status-board`, #243 → `main`, draft | `ci` verde, `e2e` roșu (secretul CI) |
 
 Intrate pe `main` din 2026-12-11: #237, #239–#242, #245, #246. Toate cu `e2e` roșu (secretul CI),
 deci `CI` pe `main` e roșu din 2026-12-11.
+
+Curățenia din 2026-12-21: șterse `feat/oferta-10` (identic cu #244) și `fix/persistent-swr-cache` (#163,
+commitul rămas era deja pe `main`); `dev` local adus la zi; arhivele din `assets/proiecte-portfolio/`
+despachetate lângă ele.
 
 ## Needs local
 
@@ -34,6 +38,7 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
   După ce `.env` primește `sb_publishable_…` și `sb_secret_…`, din `main`:
   `node --env-file=.env ../logs/covers-2026-12-21/set-covers.ts check` (salvează copertele vechi pentru
   revenire), apoi `… apply` (coperta + alt RO/EN din `imagini.md`, apoi golirea cache-ului pe ambele domenii).
+  Alternativ, din admin: fișierele sunt în `logs/covers-2026-12-21/covers/<slug>/portfolio/prezentare/`.
 - **Release spre producție:** `production` n-a mai primit nimic din 2026-11-16 (98 de commituri în urma
   lui `main`), deci #230–#246 nu sunt publicate. După ce `main` e verde: PR `main` → `production`
   (`docs/DEPLOY_HOSTINGER.md`), redeploy pe rând pe cele două aplicații.
@@ -43,7 +48,10 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
   și nu colectează nimic).
 - **Cloudflare, ambele zone:** Email Address Obfuscation pe Off (linkurile `mailto` devin
   `/cdn-cgi/l/email-protection`).
-- **Hostinger, ambele aplicații:** variabilele Turnstile, apoi Redeploy și un test de formular.
+- **Hostinger, ambele aplicații:** variabilele Turnstile (`NUXT_PUBLIC_TURNSTILE_SITE_KEY`,
+  `NUXT_TURNSTILE_SECRET_KEY`), apoi Redeploy și un test de formular. Blochează #247.
 - **Supabase:** migrarea de la #232 (ștergerea solicitărilor după 12 luni) nu e aplicată în producție.
 - **Gmail:** „Send mail as” pentru adresa de contact `.studio`, prin SMTP-ul Resend.
 - **Resend:** revocarea cheii cu acces complet folosite la configurare.
+- **Dependabot:** token-ul `gh` local primește 403 pe alerte, iar repo-ul n-are `.github/dependabot.yml`
+  și nici pas de audit în CI. `npm audit` pe lock: 0 vulnerabilități pe `main` și `dev` (2026-12-21).
