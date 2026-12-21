@@ -152,14 +152,15 @@ async function handleSubmit() {
 
     <p class="text-xs text-muted">
       {{ t('home.contact.form.privacyNotice') }}
-      <NuxtLink :to="localePath('confidentialitate')" class="text-ink underline">
-        {{ t('home.contact.form.privacyNoticeLink') }}
+      <!-- New tab: following it in place would change the page under the open dialog. -->
+      <NuxtLink :to="localePath('confidentialitate')" target="_blank" rel="noopener" class="tap-y-inline text-ink underline">
+        {{ t('home.contact.form.privacyNoticeLink') }}<span class="sr-only"> {{ t('a11y.newTab') }}</span>
       </NuxtLink>
     </p>
 
     <LeadsSendFailure v-if="error" :message="t('home.contact.form.error')" />
 
-    <div class="flex items-center justify-between">
+    <div class="flex flex-wrap items-center justify-between gap-3">
       <AppButton variant="outline" type="button" :aria-disabled="submitting ? 'true' : undefined" @click="goBack">
         {{ t('qualifier.back') }}
       </AppButton>

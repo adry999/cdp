@@ -48,7 +48,7 @@ async function revealForm() {
         <button
           v-if="!showForm"
           type="button"
-          class="eyebrow text-muted underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+          class="tap-y eyebrow text-muted underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           @click="revealForm"
         >
           {{ t('home.contact.preferMessage') }}

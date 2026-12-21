@@ -80,7 +80,8 @@ async function signOut() {
   <div class="w-full max-w-[380px]">
     <img src="/brand/codepedia-wordmark.svg" alt="CODEPEDIA" width="183" height="18" class="mx-auto mb-8 block h-[18px] w-auto dark:hidden" >
     <img src="/brand/codepedia-wordmark-on-dark.svg" alt="CODEPEDIA" width="183" height="18" class="mx-auto mb-8 hidden h-[18px] w-auto dark:block" >
-    <form class="rounded border border-hairline p-7" @submit.prevent="handleSubmit">
+    <form class="rounded border border-hairline p-8" @submit.prevent="handleSubmit">
+      <h1 class="m-0 mb-5 text-[22px] font-medium tracking-[-0.02em]">Verificare în doi pași</h1>
       <template v-if="enroll">
         <p class="text-[15px]">
           Scanează codul cu Google Authenticator, 1Password sau o aplicație similară, apoi introdu codul de 6 cifre.

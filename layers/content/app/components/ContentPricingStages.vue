@@ -27,7 +27,7 @@ const contact = useContactTrigger()
         <h2 class="m-0 mt-5 min-h-[2.6em] font-mono text-sm font-medium uppercase leading-[1.3] tracking-[0.04em]">
           {{ stage.name }}
         </h2>
-        <div v-if="stage.pricing" class="mt-5 text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
+        <div v-if="stage.pricing" class="mt-5 eyebrow-sm text-muted">
           {{ t('pricing.engagementModel') }}
         </div>
         <div

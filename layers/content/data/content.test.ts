@@ -38,6 +38,7 @@ describe('content data', () => {
     // codepedia.studio (EN) never shows a Moldovan number.
     expect(SITE_SETTINGS.phones.en?.phone.startsWith('+373') ?? false).toBe(false)
     expect(SITE_SETTINGS.socialProfiles.every((url) => url.startsWith('https://'))).toBe(true)
+    expect(SITE_SETTINGS.clientNames.every((name) => name.trim().length > 0)).toBe(true)
     expect(SITE_SETTINGS.openingHours.opens).toMatch(/^\d{2}:\d{2}$/)
     expect(SITE_SETTINGS.openingHours.closes).toMatch(/^\d{2}:\d{2}$/)
   })
