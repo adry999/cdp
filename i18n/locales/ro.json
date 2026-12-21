@@ -12,7 +12,7 @@
     "chooseService": "Alege serviciul",
     "servicesToggle": "Deschide meniul Servicii",
     "services": "Servicii",
-    "work": "Portofoliu",
+    "work": "Proiecte",
     "blog": "Blog",
     "news": "Noutăți",
     "pricing": "Prețuri",
@@ -20,6 +20,8 @@
     "main": "Navigare principală",
     "contact": "Contact",
     "letsTalk": "Discută un proiect",
+    "letsTalkShort": "Discută",
+    "letsTalkShortLabel": "Discută un proiect",
     "projects": "Proiecte",
     "groupSites": "Site-uri",
     "groupApps": "Aplicații și AI",
@@ -61,16 +63,17 @@
     "hero": {
       "sectionLabel": "Studio",
       "titlePhrases": [
-        "Landing page-uri",
-        "Site-uri de business",
-        "Site-uri de produs",
-        "Site-uri de marketing",
         "Aplicații web",
-        "API-uri custom",
-        "Integrări cu terți"
+        "Sisteme de gestiune",
+        "Site-uri de business",
+        "Magazine online",
+        "Automatizări cu AI",
+        "Integrări cu terți",
+        "Landing page-uri"
       ],
       "titleSuffix": "construite ca să‑ți aducă rezultate de durată.",
-      "lead": "Construim pentru fondatori și companii în creștere aplicații web rapide, robuste și scalabile — ducându-ți produsul de la concept la o lansare de impact, gata să convertească clienți și să scaleze fără datorie tehnică.",
+      "lead": "Construim aplicații web pentru afaceri care au crescut peste caiete și Excel: comenzi, stoc, plăți și rapoarte într-un singur loc. Lucrezi direct cu inginerii, iar prețul și termenul fiecărei etape le stabilim înainte să scriem cod. O aplicație de gestiune cu două module pornește de la 1.500€ și e gata în 4–6 săptămâni.",
+      "clientsLabel": "Au lucrat cu noi",
       "ctaPrimary": "Vezi dacă te putem ajuta",
       "ctaSecondary": "Cum lucrăm",
       "facts": {
@@ -85,12 +88,11 @@
         "stackValue": "React (Next.js), Vue (Nuxt.js), C# / .NET Core, Node.js, Python (FastAPI), PostgreSQL, Supabase, n8n, LLM pipelines"
       }
     },
-    "servicesToggle": "Deschide meniul Servicii",
     "services": {
       "sectionLabel": "Servicii",
       "title": "De unde ai vrea să începem munca? Vezi fiecare etapă.",
       "intro": "Cinci etape, de la o pagină rapidă până la inginerie AI la comandă. Alege unde ești acum — de acolo pornim.",
-      "note": "Colaborarea se desfășoară prin audit tehnic inițial și sprinturi sau abonament lunar, adaptându-ne pe parcurs la specificul proiectului.",
+      "note": "Proiectele mari încep cu un audit tehnic și continuă în sprinturi sau cu abonament lunar. Aplicația de gestiune la preț fix începe cu o discuție gratuită.",
       "notSureLink": "Nu ești sigur ce etapă ți se potrivește? Scrie-ne.",
       "grants": {
         "kicker": "Proiecte finanțate prin granturi",
@@ -195,7 +197,8 @@
       "sectionLabel": "Stack",
       "title": "Tehnologiile cu care livrăm.",
       "subtitle": "TypeScript pe frontend și backend, Postgres pentru date, deploy pe Vercel. Unelte folosite deja în producție, nu o listă de dorințe.",
-      "integrationNote": "Fiecare proiect are particularitățile sale. Cel mai bine este să ne auzim la un apel sau pe email legat de nevoile tale specifice, pentru a descoperi cum te putem ajuta la maximum.",
+      "integrationNote": "Fiecare proiect are particularitățile sale. Cel mai bine este să {link} legat de nevoile tale specifice, pentru a descoperi cum te putem ajuta la maximum.",
+      "integrationNoteLink": "ne auzim la un apel sau pe email",
       "groups": {
         "frontend": {
           "name": "Frontend & UI",
@@ -246,7 +249,7 @@
       "sectionLabel": "Proces"
     },
     "work": {
-      "sectionLabel": "Portofoliu",
+      "sectionLabel": "Proiecte",
       "title": "Proiecte cu care ne mândrim.",
       "intro": "O selecție a celor mai recente proiecte și studii de caz care ilustrează abordarea noastră în rezolvarea provocărilor tehnice și generarea de valoare pentru business.",
       "caseStudyLink": "Vezi studiul de caz →",
@@ -269,8 +272,7 @@
           "title": "Comunicare tehnică directă",
           "body": "Fără manageri de proiect care îngreunează procesul. Discuți strategii și soluții direct cu inginerul responsabil de succesul produsului tău."
         }
-      },
-      "cta": "Discută cu un inginer"
+      }
     },
     "faq": {
       "sectionLabel": "Întrebări"
@@ -315,8 +317,9 @@
         "privacyNoticeLink": "politica de confidențialitate",
         "submit": "Vezi dacă te putem ajuta",
         "submitting": "Se trimite…",
-        "success": "Trimis. Primești un răspuns într-o zi lucrătoare.",
+        "success": "Mulțumim! Primești un răspuns într-o zi lucrătoare.",
         "error": "Ceva n-a mers. Încearcă din nou sau scrie direct pe email.",
+        "errorRateLimited": "Prea multe încercări. Încearcă din nou peste câteva minute.",
         "errorRequired": "Câmp obligatoriu.",
         "errorEmail": "Adresă de email invalidă."
       },
@@ -328,6 +331,13 @@
     }
   },
   "caseStudy": {
+    "star": {
+      "label": "Structura studiului de caz",
+      "situation": "Situație: problema de business",
+      "task": "Sarcină: obiectiv și constrângeri",
+      "action": "Acțiune: business și tehnic",
+      "result": "Rezultat: câștig și economii"
+    },
     "otherProjects": "Alte proiecte",
     "sections": {
       "hero": "Studiu de caz",
@@ -467,14 +477,13 @@
       }
     },
     "contact": {
-      "email": "Email de lucru sau date de contact",
+      "email": "Email de lucru",
       "handle": "Instagram / LinkedIn / site (opțional)",
       "notes": "Note despre proiect sau o cerere anume (opțional)",
       "submit": "Trimite solicitarea"
     },
     "success": {
       "title": "Mulțumim — am primit detaliile.",
-      "body": "Analizăm ce ai trimis și revenim într-o zi lucrătoare cu pașii următori.",
       "done": "Închide"
     }
   },
@@ -496,7 +505,13 @@
       "ai-automation": "Automatizare AI",
       "granturi": "Granturi"
     },
-    "empty": "Momentan nu avem studii de caz publicate."
+    "listLabel": "Studii de caz",
+    "empty": "Momentan nu avem studii de caz publicate.",
+    "cta": {
+      "title": "Ai un proiect asemănător?",
+      "body": "Spune-ne ce vrei să construiești și unde ai ajuns cu el. Ne uităm împreună și îți spunem deschis dacă și cum te putem ajuta.",
+      "button": "Spune-ne despre proiect"
+    }
   },
   "services": {
     "features": {
@@ -514,7 +529,7 @@
         "description": "Site-uri de prezentare, aplicații web, WordPress, Shopify și automatizări cu AI. Alege etapa în care ești și vezi ce livrăm, în cât timp."
       },
       "title": "Cinci etape. Pornim de unde ești acum.",
-      "intro": "De la o pagină rapidă până la inginerie AI la comandă. Fiecare etapă are preț fix, termen asumat și 30 de zile de remedieri după lansare.",
+      "intro": "De la o pagină rapidă până la inginerie AI la comandă. Pentru fiecare etapă stabilim prețul și termenul înainte să începem, iar după lansare ai 30 de zile de remedieri.",
       "cta": {
         "title": "Nu știi în ce etapă ești?",
         "body": "Descrie problema în câteva rânduri. Îți răspundem într-o zi lucrătoare cu etapa potrivită și o estimare.",
@@ -532,6 +547,7 @@
       "intro": "Articole și știri din alte surse, alese de echipa CODEPEDIA, cu un rezumat și link la original."
     },
     "empty": "Nu sunt încă noutăți publicate.",
+    "emptyBlogLink": "Citește blogul →",
     "latest": "Cele mai noi",
     "readAtSource": "Citește la sursă ↗",
     "openOriginal": "Citește articolul original ↗",
@@ -589,10 +605,24 @@
     "stagesLabel": "Etape",
     "seo": {
       "title": "Prețuri pentru site-uri și aplicații web",
-      "description": "Cum lucrăm: o analiză tehnică la început, apoi abonament lunar sau sprinturi dedicate. Codul rămâne în conturile tale, fără costuri ascunse."
+      "description": "Aplicații de gestiune la preț fix, de la 1.500€, sau abonament lunar și sprinturi pentru proiecte mari. Codul rămâne în conturile tale, fără costuri ascunse."
     },
     "title": "Echipa ta tehnică, la abonament.",
     "intro": "Fiecare afacere are cerințe unice. În loc de estimări oarbe și bugete depășite, facem o analiză tehnică (diagnostic), apoi devenim echipa ta tehnică printr-un parteneriat pe termen lung.",
+    "offer": {
+      "label": "Ofertă",
+      "kicker": "Preț fix",
+      "title": "Aplicație de gestiune pentru afacerea ta, de la 1.500€.",
+      "body": "Pentru afaceri care țin comenzile, stocul sau plățile în caiete și Excel. Alegi două module din șase: comenzi, stoc, clienți, plăți, rapoarte, utilizatori cu roluri. Prețul și termenul sunt scrise în specificație înainte să începem, iar fiecare modul în plus se ofertează separat.",
+      "facts": [
+        "4–6 săptămâni până la lansare",
+        "2 module la alegere",
+        "Discuție de diagnostic gratuită",
+        "30 de zile de remedieri"
+      ],
+      "cta": "Cere o discuție",
+      "details": "Ce include →"
+    },
     "included": {
       "label": "Inclus mereu",
       "items": [
@@ -616,12 +646,14 @@
       "plans": {
         "maintenance": {
           "label": "Mentenanță",
-          "price": "Predictibil",
+          "price": "La cerere",
+          "note": "Predictibil",
           "body": "Pentru produse deja lansate. Actualizări, monitorizare, backup și un număr fix de ore sau sprinturi lunare pentru dezvoltare."
         },
         "continuous": {
           "label": "Dezvoltare continuă",
-          "price": "Agil & Flexibil",
+          "price": "La cerere",
+          "note": "Agil & Flexibil",
           "body": "Pentru construcția unui produs nou sau scalare agresivă. Sprinturi de două săptămâni cu demo."
         }
       },
@@ -632,7 +664,7 @@
       "items": [
         {
           "question": "Cât costă un proiect?",
-          "answer": "Majoritatea colaborărilor noastre se desfășoară pe bază de abonament lunar sau sprinturi. Înainte de a scrie cod, realizăm un audit plătit (diagnostic) în urma căruia primești specificația tehnică și planul de dezvoltare."
+          "answer": "O aplicație de gestiune cu două module pornește de la 1.500€, la preț fix, după o discuție gratuită. Proiectele mai mari se desfășoară pe bază de abonament lunar sau sprinturi: înainte de a scrie cod, realizăm un audit plătit (diagnostic) în urma căruia primești specificația tehnică și planul de dezvoltare."
         },
         {
           "question": "Preluați proiecte începute de altcineva?",
@@ -671,6 +703,11 @@
         "label": "Limbi",
         "value": "Română · Engleză · Rusă"
       }
+    },
+    "cta": {
+      "title": "Vorbește direct cu oamenii care construiesc.",
+      "body": "Scrie-ne câteva rânduri despre ce ai nevoie. Discuți soluția tehnică direct cu inginerul care o va construi, fără intermediari.",
+      "button": "Discută cu un inginer"
     }
   },
   "contactModal": {
@@ -683,5 +720,22 @@
       "Discovery de 60 de minute, dacă are sens",
       "Specificație de scop și preț în 48 de ore"
     ]
+  },
+  "card": {
+    "seo": {
+      "description": "{name}, Codepedia: salvează contactul sau scrie-ne pe WhatsApp și Telegram."
+    },
+    "tagline": "Studio web · Chișinău",
+    "studio": "CODEPEDIA · studio web",
+    "saveContact": "Salvează contactul",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "chat": "Scrie-ne",
+    "projectPrompt": "Ai un proiect?",
+    "budget": "Calculează bugetul proiectului",
+    "writeUs": "Trimite o cerere",
+    "projects": "Proiecte",
+    "allProjects": "Toate",
+    "links": "Linkuri"
   }
 }

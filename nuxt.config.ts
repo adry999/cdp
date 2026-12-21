@@ -4,7 +4,9 @@ import { crossLocalePageRedirects, redirectRouteRules } from './layers/core/shar
 import { TECH_ICONS } from './layers/core/shared/utils/techIcons'
 import { IMAGE_SCREENS } from './layers/core/shared/utils/imageScreens'
 import { STACK_GROUP_ICONS } from './layers/content/domain/stack'
+import { CARD_ICONS } from './layers/card/domain/icons'
 import { THEME_INIT_SCRIPT } from './layers/core/shared/utils/theme'
+import { isSecretSupabaseKey } from './layers/core/shared/utils/supabaseSecretKey'
 
 // Every real build must supply these. Skipped in dev and in
 // `nuxt prepare` (the postinstall step), where hosts may not expose secrets yet.
@@ -24,6 +26,24 @@ assertEnv([
   'NUXT_PUBLIC_SUPABASE_ANON_KEY',
   'SUPABASE_SERVICE_ROLE_KEY',
 ])
+
+// The public Supabase key is written into every page's runtime config, so a service_role or secret key
+// here hands full database access to any visitor. Same order as @nuxtjs/supabase reads them.
+const publicSupabaseKey = [
+  process.env.NUXT_PUBLIC_SUPABASE_KEY,
+  process.env.SUPABASE_KEY,
+  process.env.SUPABASE_PUBLISHABLE_KEY,
+  process.env.SUPABASE_ANON_KEY,
+  process.env.NUXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY,
+].find(Boolean)
+if (publicSupabaseKey && isSecretSupabaseKey(publicSupabaseKey)) {
+  throw new Error(
+    'The public Supabase key (NUXT_PUBLIC_SUPABASE_ANON_KEY or one of NUXT_PUBLIC_SUPABASE_KEY, SUPABASE_KEY, SUPABASE_ANON_KEY) ' +
+      'is a service_role/secret key, which would be sent to every visitor. Use the anon/publishable key there; the ' +
+      'service_role key belongs only in SUPABASE_SERVICE_ROLE_KEY. See docs/DEPLOY_HOSTINGER.md.',
+  )
+}
 
 // The primary (EN) domain; NUXT_PUBLIC_SITE_URL_RO is the official RO domain and defaults to it.
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000'
@@ -136,7 +156,8 @@ export default defineNuxtConfig({
     fallbackToApi: false,
     // Every used icon is in the client bundle (also read during SSR), so the server ships no whole collections.
     serverBundle: false,
-    clientBundle: { icons: [...new Set([...Object.values(TECH_ICONS), ...Object.values(STACK_GROUP_ICONS)])] },
+    // UI icons used by name in templates are listed here next to the data-driven maps.
+    clientBundle: { icons: [...new Set([...Object.values(TECH_ICONS), ...Object.values(STACK_GROUP_ICONS), ...Object.values(CARD_ICONS), 'lucide:chevron-down'])] },
   },
 
   // Node's built-in SQLite instead of the better-sqlite3 native addon — no compiled binary to build or ship.
@@ -235,6 +256,11 @@ export default defineNuxtConfig({
     '/en/contact': swrCache(300),
     '/confidentialitate': swrCache(300),
     '/en/privacy': swrCache(300),
+    // Business-card pages (layers/card): content in the repo, but the two projects come from the database.
+    '/c': swrCache(300),
+    '/c/**': swrCache(300),
+    '/en/c': swrCache(300),
+    '/en/c/**': swrCache(300),
     // These answer per host (RO/EN origin); Nitro's cache key is the path only, so key it on the host too.
     '/llms.txt': hostSwrCache(3600),
     '/llms-full.txt': hostSwrCache(3600),
@@ -258,6 +284,8 @@ export default defineNuxtConfig({
     '/apple-touch-icon.png': { headers: { 'Cache-Control': STATIC_ASSET_CACHE } },
     '/admin': { redirect: { to: '/admin/projects', statusCode: 302 } },
     '/admin/**': { headers: { 'Cache-Control': 'private, no-store' } },
+    // The draft preview renders a case study (layers/projects): never cached, never indexed, even if the link leaks.
+    '/admin/preview/**': { headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' } },
     '/api/admin/**': { headers: { 'Cache-Control': 'private, no-store' } },
 
     '/**': {
@@ -274,8 +302,10 @@ export default defineNuxtConfig({
   image: {
     // Supabase stays until every image row points at R2.
     domains: [supabaseHost, mediaHost].filter((host): host is string => !!host),
-    // Keeps a UI screenshot from being encoded at a much higher default quality for no visible gain.
-    quality: 75,
+    // Project images are UI screenshots: at 75 the small text gets halos and thin grid lines disappear. 90 keeps
+    // them, for about 15 KB more on a 1280px image.
+    quality: 90,
+    // Shared with the IPX guard (server/utils/ipxGuard.ts): the guard accepts exactly these widths and their 2x.
     screens: IMAGE_SCREENS,
     // Project images live in Supabase Storage under unique paths. Supabase answers `no-cache`, so ipx falls back to max-age=300 and sharp
     // re-encodes every image every few minutes. Uploads never overwrite (layers/projects/server/services/projectMedia.ts), so a year is

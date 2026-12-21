@@ -2,9 +2,11 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useHomeSettings } from '#layers/home/state/useHomeSettings'
 import { chooseHeroVariant, parseHeroPreview, type HeroChoice } from '#layers/home/domain/heroVariant'
+import { useSiteSettings } from '#layers/content'
 
 const { t } = useI18n()
 const route = useRoute()
+const siteSettings = useSiteSettings()
 const { data: settings } = await useHomeSettings()
 // `?hero=` previews are applied after mount only: `/` is cached, so SSR output must not depend on the query.
 const previewChoice = ref<HeroChoice>()
@@ -116,7 +118,7 @@ if (import.meta.client && phrases.length > 1) {
       </p>
       <div class="mt-[clamp(24px,2.8vw,36px)] flex flex-wrap gap-3">
         <QualifierCta variant="signal" fallback-href="#contact">{{ t('home.hero.ctaPrimary') }}</QualifierCta>
-        <AppButton href="#despre" variant="outline">{{ t('home.hero.ctaSecondary') }}</AppButton>
+        <AppButton href="#servicii" variant="outline">{{ t('home.hero.ctaSecondary') }}</AppButton>
       </div>
     </SiteSection>
     <div class="container-site pb-[clamp(36px,4.5vw,56px)]">
@@ -140,6 +142,10 @@ if (import.meta.client && phrases.length > 1) {
           :value="t('home.hero.facts.stackValue')"
         />
       </div>
+      <p v-if="siteSettings.clientNames.length" class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span class="eyebrow text-muted">{{ t('home.hero.clientsLabel') }}</span>
+        <span class="text-sm font-medium">{{ siteSettings.clientNames.join(' · ') }}</span>
+      </p>
     </div>
   </div>
   </div>

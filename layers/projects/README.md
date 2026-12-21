@@ -72,14 +72,27 @@ The root sitemap (`server/routes/sitemap.xml.ts`) consumes the first two.
   `admin` layout. Writes go straight from the browser to Supabase via
   `save_project()` (see `supabase/migrations/20260826120200_save_project_rpc.sql`),
   not through a Nuxt server route. The pages only compose: list state lives in
-  `useProjectsAdminList`, the editor in `useProjectsEditor`, all queries in
+  `useProjectsAdminList` (its row actions in `state/projectsAdminActions.ts`, with the
+  repository passed in so they are unit-tested), the editor in `useProjectsEditor`, all queries in
   `data/projectsAdminRepository.ts`.
+
+- `/admin/preview/projects/[slug]` — `app/pages/admin/preview/projects/[slug].vue`, `bare` layout: the
+  draft preview. The saved project (draft or published) rendered with `ProjectsCaseStudy` under
+  `ProjectsAdminPreviewBanner`, RO only, `noindex, nofollow`. Loaded in the browser with the editor's
+  `getBySlug` (the admin session and RLS, no API route), so no draft is ever in server-rendered HTML; `/admin/**` is `private, no-store` and outside the SWR rules of `/proiecte/**`.
+  Linked as „Vezi ca draft" from the editor once the project is saved.
 
 ## Components
 
+- `ProjectsCaseStudy` — the whole case-study body from a `MappedProject` (sections, gallery, FAQ,
+  lightbox): what `/proiecte/[slug]` and the draft preview both render.
+
 - `ProjectsCaseStudyHero`, `ProjectsCaseStudyFacts`, `ProjectsCaseStudyNext`
   — the unnumbered case-study blocks, rendered from a `MappedProject` prop.
-  `Next` also lists every other published project (`GET /api/projects`).
+  `Next` also lists three other published projects, the same service first
+  (`selectRelatedProjects`, `GET /api/projects`).
+- `ProjectsCaseStudyStarBand` — the S · T · A · R reading guide between `Date` and
+  the first section, listing only the steps the case study has (prototype section "STAR").
 - `ProjectsCaseStudySection` — one numbered section (01–07: problem, solution,
   stack, obstacles, changes, result, feedback): label, heading, paragraphs, a
   default slot for gallery / stack / stats / quote, and the dashed "to complete"
@@ -87,10 +100,13 @@ The root sitemap (`server/routes/sitemap.xml.ts`) consumes the first two.
 - `ProjectsCard` — the project card (`HomeWork`'s original markup), `project`
   + `showTech` (default `true`) props. `showTech: false` drops the tech line
   and tightens the heading's top margin — what `ServicesRelatedProjects` uses.
-- `ProjectsAdminRow` — one row of the admin list (drag handle, thumbnail, inline
-  delete confirmation); stateless, emits the actions.
-- `ProjectsEditorIdentity` also holds the "Apare în meniu la" checkboxes (`nav_services`, saved by `save_project`).
-- `ProjectsEditorSection` plus `ProjectsEditorIdentity`, `Images`, `Facts`,
+- `ProjectsAdminRow` — one row of the admin list, a subgrid of the list's columns (drag handle,
+  thumbnail, title linking to the editor, two tech chips and a "+N" from `chipOverflow`);
+  stateless, emits the actions.
+- `ProjectsEditorMenu` — the service select and the "Apare în meniu la" checkboxes
+  (`nav_services`, saved by `save_project`), beside `ProjectsEditorMenuPreview`.
+- `ProjectsEditorSection` (an `h2` anchor named in `domain/editorSections.ts`, which also feeds the
+  editor's side list) plus `ProjectsEditorIdentity`, `Menu`, `Images`, `Facts`,
   `Narrative` (one text section, used four times), `Stack`, `Results`, `Publish` —
   the sections of the admin editor; each takes the `ProjectForm` through `v-model`.
 - `ProjectsFilterChips` — the `/proiecte` tag chips, `tags` + `active` props,
@@ -122,13 +138,13 @@ The root sitemap (`server/routes/sitemap.xml.ts`) consumes the first two.
 - `data/projectsRepository.ts` — `fetchProjectCards`, `fetchProject`, behind `usePublishedProjects` and the case-study page.
 - `data/projectsAdminRepository.ts` — `createProjectsAdminRepository(client)`: `list`,
   `getBySlug`, `save`, `reorder`, `remove`, `duplicate`, `removeUnreferencedMedia`.
-- `state/usePublishedProjects.ts`, `state/useProjectsAdminList.ts`,
+- `state/usePublishedProjects.ts`, `state/useProjectsAdminList.ts`, `state/projectsAdminActions.ts`,
   `state/useProjectsEditor.ts` — see above.
 - `test-support/buildAdminProjectRow.ts` — fixture factory for `AdminProjectRow`.
 
 ## Depends on
 
-- `layers/core` — `pick`, `AdminTopbar`, `AdminField`, `AdminFieldPair`,
+- `layers/core` — `pick`, `AdminTopbar`, `AdminField`, `AdminFieldPair`, `AdminSaveIssues`, `AdminDialog`,
   `AdminImageUpload`, `AppButton`, `TechChip`, `SiteSection`, `MediaFrame`,
   `PageHero`, `FactCard`, `SectionLabel`, `useUnsavedChangesGuard`, `useDragReorder`, `moveItem`,
   `useLocaleOverride`, `usePageSeo`, `useJsonLd`, `useSiteLocale`, `useSiteUrl`,

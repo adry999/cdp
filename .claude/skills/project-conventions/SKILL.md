@@ -130,10 +130,10 @@ layers/<modul>/
 
 ### Workspace
 
-- Repo-ul e în `D:\CODE\0 Codepedia website\main`; containerul `D:\CODE\0 Codepedia website` nu e repo. Claude pornește din `main\`.
-- Nimic din proiect nu se scrie în afara containerului. Temporarele (log-uri, scripturi, snapshot-uri) merg în `..\.tmp\`, nu în temp-ul sistemului. Niciun worktree în home (de ex. `~/.config/superpowers/worktrees`).
-- Worktree-urile manuale: `git worktree add ..\wt-<branch> <branch>`, apoi `npm install` și copierea fișierelor ignorate de git (`.env`).
-- Worktree-urile Claude Code (pornit din `main\`) ajung în `main\.claude\worktrees\`, ignorat de git.
+- Repo-ul e în `D:\Codepedia\website\main`; containerul `D:\Codepedia\website` (`main\`, `wt\`, `logs\`, `assets\`) nu e repo. Claude pornește din `main\`.
+- Log-urile și ieșirile de lucru (`*.log`, `*.bak`) merg în `..\logs\`; fișierele temporare doar în `%TEMP%` sau în scratchpad-ul sesiunii. Niciun worktree în home (de ex. `~/.config/superpowers/worktrees`).
+- Worktree-urile stau doar în `..\wt\<sarcina>` (kebab-case), create din `main`: `git -C main worktree add ../wt/<sarcina> -b <branch>`, apoi `npm install` și copierea fișierelor ignorate de git (`.env`). Nu în `main\.claude\worktrees\`, nu ca foldere-frate `wt-<branch>\` și nu prin opțiunea de worktree a aplicației.
+- După merge: `git worktree remove ../wt/<sarcina>` și `git branch -d <branch>`.
 - După o mutare a repo-ului, `npx nuxt prepare` regenerează tipurile din `.nuxt` (altfel typecheck-ul citește căile vechi).
 
 ### Design system
@@ -205,6 +205,7 @@ Doar decizii care schimbă sau extind regulile de mai sus. Un caz deja acoperit 
 - 2026-10-11: `@nuxt/icon` revine (scos în #34), cu colecții locale și bundle client, pentru logo-urile tehnologiilor adăugate de Gheorghe pe `copyright` — decizia utilizatorului; înlocuiește interdicția de biblioteci de iconuri din 2026-10-07.
 - 2026-10-09: Modulul `news` (noutăți externe: rezumat propriu + sursă, în `news_items`) poate importa `blog` (categoriile și data) — are ciclu de viață și admin propriu, deci modul nou.
 - 2026-10-09: Proiectul folosește structura container + main: repo-ul în `main\`, worktree-uri ca foldere-frate `wt-<branch>\`, temporare în `.tmp\` — skill-ul container-layout.
+- 2026-12-09: Containerul e `D:\Codepedia\website`; worktree-urile doar în `wt\<sarcina>`, log-urile în `logs\`, temporarele în `%TEMP%`; înlocuiește `wt-<branch>\`, `.tmp\` și `main\.claude\worktrees\` din 2026-10-09 — decizia utilizatorului.
 - 2026-10-11: Fundalul hero-ului de pe homepage se alege din admin (tabel home_settings, un rând); variabila de mediu rămâne valoarea implicită — decizia utilizatorului, excepție de la „setările stau în cod”.
 - 2026-10-11: Tema întunecată: tokenii din main.css au valori light/dark pe data-theme, setat înainte de randare de un script inline; alegerea în localStorage (codepedia:theme), implicit prefers-color-scheme — BRANCHES.md §3.
 - 2026-10-11: În tema întunecată, wordmark-ul și watermark-ul folosesc copii transparente ale vectorului original recolorate în ink-ul dark (`public/brand/*-on-dark.svg`); `codepedia-wordmark-inverse.svg` livrat e o placă cu fundal negru, nefolosibilă în header — decizia utilizatorului, excepție de la „nu colora marca”.
