@@ -39,6 +39,13 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
   `node --env-file=.env ../logs/covers-2026-12-21/set-covers.ts check` (salvează copertele vechi pentru
   revenire), apoi `… apply` (coperta + alt RO/EN din `imagini.md`, apoi golirea cache-ului pe ambele domenii).
   Alternativ, din admin: fișierele sunt în `logs/covers-2026-12-21/covers/<slug>/portfolio/prezentare/`.
+  Apoi `… gallery`: galeriile cu imaginile de prezentare (captură + explicație, câte 4, deja pe R2 sub
+  `<slug>/gallery/`) la aurelia-badiur, truckerhq, swisscars, englishminds, startica-site, startica-app;
+  galeria veche se salvează în `old-gallery-<slug>.json`. Bloom rămâne cu cele 26 de capturi.
+- **AS Factorum (acord confirmat de proprietar, 2026-12-21):** se publică `asfactorum-site-nou` (site-ul live
+  de pe asfactorum.com); `asfactorum` (site-ul static, înlocuit) rămâne draft. Înainte: textul primește
+  paginile pe tipuri de lucrare apărute după 21.10 (`/hale-metalice`, `/scari-metalice` etc.) și se verifică
+  baza din Constanța, care nu mai apare pe homepage-ul live. Cere cheile Supabase noi sau admin-ul.
 - **Release spre producție:** `production` n-a mai primit nimic din 2026-11-16 (98 de commituri în urma
   lui `main`), deci #230–#246 nu sunt publicate. După ce `main` e verde: PR `main` → `production`
   (`docs/DEPLOY_HOSTINGER.md`), redeploy pe rând pe cele două aplicații.
