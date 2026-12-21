@@ -37,7 +37,7 @@ async function revealForm() {
 
     <div class="mt-[clamp(28px,3vw,44px)] grid max-w-[560px] grid-fit-180 gap-4">
       <FactCard :label="t('home.contact.facts.responseTime')" :value="settings.responseTime" />
-      <FactCard :label="t('home.contact.facts.phone')">
+      <FactCard v-if="settings.phone" :label="t('home.contact.facts.phone')">
         <a :href="`tel:${settings.phone}`" class="tap-y text-ink no-underline hover:text-signal-text">{{ settings.phoneDisplay }}</a>
       </FactCard>
     </div>
@@ -48,7 +48,7 @@ async function revealForm() {
         <button
           v-if="!showForm"
           type="button"
-          class="eyebrow text-muted underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+          class="tap-y eyebrow text-muted underline underline-offset-4 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           @click="revealForm"
         >
           {{ t('home.contact.preferMessage') }}

@@ -51,7 +51,7 @@ function onDragStart(event: DragEvent) {
        header and with every other row; below it the cells wrap. -->
   <div
     ref="row"
-    class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-hairline py-3 nav:col-span-full nav:grid nav:grid-cols-subgrid nav:gap-y-1"
+    class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-hairline py-3 hover:bg-hatch nav:col-span-full nav:grid nav:grid-cols-subgrid nav:gap-y-1"
     :class="[{ 'border-b': last }, dragging ? 'opacity-40' : undefined]"
     @dragover.prevent
     @drop="$emit('drop')"

@@ -44,8 +44,14 @@ describe('domainRedirectTarget', () => {
     expect(go('codepedia.studio', '/proiecte/')).toBe('https://codepedia.md/proiecte')
   })
 
-  it('does not touch the home pages, assets, the API, the admin or crawler files', () => {
-    for (const path of ['/', '/en', '/api/health', '/admin/projects', '/_nuxt/a.js', '/_ipx/w_1200/x.png', '/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt', '/brand/logo.svg', '/__nuxt_error', '/__nuxt_island/HomeHero_x.json']) {
+  it('sends the English home on the RO domain to the EN domain', () => {
+    expect(go('codepedia.md', '/en')).toBe('https://codepedia.studio/en')
+    expect(go('www.codepedia.md', '/en', '?x=1')).toBe('https://codepedia.studio/en?x=1')
+    expect(go('codepedia.studio', '/en')).toBeNull()
+  })
+
+  it('does not touch the home page, assets, the API, the admin or crawler files', () => {
+    for (const path of ['/', '/api/health', '/admin/projects', '/_nuxt/a.js', '/_ipx/w_1200/x.png', '/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt', '/brand/logo.svg', '/__nuxt_error', '/__nuxt_island/HomeHero_x.json']) {
       expect(go('codepedia.studio', path)).toBeNull()
       expect(go('codepedia.md', path)).toBeNull()
     }

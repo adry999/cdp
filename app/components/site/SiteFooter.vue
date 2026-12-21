@@ -50,7 +50,7 @@ useJsonLd(() =>
         // Raster, square, ≥ 112 px: what Google accepts for an Organization logo.
         logoUrl: `${primaryOrigin}/icon-512.png`,
         email: settings.value.contactEmail,
-        telephone: settings.value.phone,
+        telephone: settings.value.phone ?? undefined,
         openingHours: settings.value.openingHours,
         locality: 'Chișinău',
         country: 'MD',
@@ -97,7 +97,7 @@ const ctaClass =
         >
           {{ t('nav.letsTalk') }} <span aria-hidden="true">→</span>
         </button>
-        <a :href="`tel:${settings.phone}`" :class="[linkClass, 'w-fit']">
+        <a v-if="settings.phone" :href="`tel:${settings.phone}`" :class="[linkClass, 'w-fit']">
           {{ settings.phoneDisplay }}
         </a>
         <a :href="`mailto:${settings.contactEmail}`" :class="[linkClass, 'w-fit']">

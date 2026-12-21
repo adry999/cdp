@@ -4,21 +4,20 @@ Puntea dintre sesiunile Claude Code (regula „cloud întâi” din `CLAUDE.md`)
 cloud; sesiunile locale lucrează doar la nevoie. O sesiune care începe sau termină o sarcină
 actualizează acest fișier în PR-ul sarcinii.
 
-Actualizat: 2026-12-11.
+Actualizat: 2026-12-21.
 
 ## In progress
 
 | Ce | Cine | Branch / PR | Stare |
 |---|---|---|---|
-| Lotul din `dev` spre `main` (#226–#238) | local | `release/dev-to-main`, #239 → `main` | `ci` verde, `e2e` roșu (secretul CI, mai jos) |
-| Worktree-urile doar în `wt/<sarcina>` (skill `project-conventions`) | local | `docs/worktree-layout`, #237 → `main` | `ci` verde, `e2e` roșu (secretul CI) |
-| Alertele Dependabot | local | — | în lucru; pe `dev` rămân `cross-spawn` (critical), `tar`, `ws` (din cauza lui apar `@nuxt/content` și `socket.io-client`), `vue-i18n` și `@intlify/*`, `minimatch`, `terser` |
+| Oferta -10% cu captare de lead-uri și statistici | cloud | `feat/offer-discount`, #244 → `dev`, draft | `ci` verde, `e2e` roșu (secretul CI) |
 | Cache fără parametrii străini din URL, `security.txt`, manifest, comutator de limbă | cloud | `branch/blissful-franklin-fej6af`, #236 → `dev`, draft | `ci` verde, `e2e` roșu (secretul CI). Păstrează comutatorul de limbă (decizia proprietarului, 2026-12-11) |
-| `/en` de pe `.md` face 301 spre `.studio`; cookie-ul nu mai decide acasă pe domeniile oficiale | local | `fix/locale-switch-domains`, #241 → `dev` | `ci` verde, `e2e` roșu (secretul CI). De scos comutatorul de limbă, care rămâne în #236 |
-| Dovezi în hero (clienți, preț) | local | `feat/home-proof`, #240 → `dev` | `ci` verde, `e2e` roșu (secretul CI) |
-| Lotul din auditul de design | local | `fix/design-audit-batch`, #242 → `dev` | CI în curs |
-| Politica de confidențialitate Gate Runner | adry999 | `feat/gate-runner-privacy`, #235 → `dev` | `ci` verde, `e2e` roșu (secretul CI) |
-| Acest fișier și regula „cloud întâi” | cloud | `docs/status-board` → `main` | PR deschis |
+| Politica de confidențialitate Gate Runner | adry999 | `feat/gate-runner-privacy`, #235 → `dev` | `ci` verde, `e2e` roșu (secretul CI); ultima rulare 2026-11-30 |
+| Fiabilitate: Turnstile obligatoriu în producție, respingere ieftină a scanerelor, gardă pe `/_ipx`, salvare sau email | local | `fix/reliability`, fără PR | WIP salvat 2026-12-21 din `wt/reliability` (necomis din 2026-11-05); netestat, pornește din #188, cere rebase pe `main` și decizia proprietarului |
+| Acest fișier și regula „cloud întâi” | cloud | `docs/status-board`, #243 → `main`, draft | `ci` verde, `e2e` roșu (secretul CI) |
+
+Intrate pe `main` din 2026-12-11: #237, #239–#242, #245, #246. Toate cu `e2e` roșu (secretul CI),
+deci `CI` pe `main` e roșu din 2026-12-11.
 
 ## Needs local
 
@@ -27,8 +26,11 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
 
 - **Secretul CI (blochează toate PR-urile):** în GitHub → Settings → Secrets and variables →
   Actions, `NUXT_PUBLIC_SUPABASE_ANON_KEY` primește cheia publică nouă (`sb_publishable_…`, aceeași
-  ca în Hostinger). Cheia legacy din el e dezactivată în Supabase, deci `e2e` pică pe orice PR. Apoi
-  „Re-run failed jobs” pe PR-urile deschise.
+  ca în Hostinger). Confirmat în log-ul e2e de pe #235: `Legacy API keys are disabled`, deci
+  `/api/projects` dă 500 și paginile cad. Apoi „Re-run failed jobs” pe PR-urile deschise și pe `main`.
+- **Release spre producție:** `production` n-a mai primit nimic din 2026-11-16 (98 de commituri în urma
+  lui `main`), deci #230–#246 nu sunt publicate. După ce `main` e verde: PR `main` → `production`
+  (`docs/DEPLOY_HOSTINGER.md`), redeploy pe rând pe cele două aplicații.
 - **Cloudflare, zona `codepedia.md`:** Speed Brain pe Off (răspunde 503 la preîncărcările din
   `/_nuxt/`) și JavaScript Detections pe Off (scriptul injectat e blocat de CSP).
 - **Cloudflare, zona `codepedia.studio`:** Web Analytics pe Off, sau adăugat în CSP (acum e blocat
@@ -39,4 +41,3 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
 - **Supabase:** migrarea de la #232 (ștergerea solicitărilor după 12 luni) nu e aplicată în producție.
 - **Gmail:** „Send mail as” pentru adresa de contact `.studio`, prin SMTP-ul Resend.
 - **Resend:** revocarea cheii cu acces complet folosite la configurare.
-- **Worktree-ul local `wt/reliability`:** 8 fișiere necomise de 5 săptămâni; decizia e a proprietarului.

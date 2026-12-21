@@ -229,7 +229,7 @@ onMounted(() => {
           class="-mr-2.5 flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-[5px] border-0 bg-transparent nav:hidden"
           :aria-label="t('nav.menu')"
           :aria-expanded="menuOpen"
-          :aria-controls="mobileMenuId"
+          :aria-controls="menuOpen ? mobileMenuId : undefined"
           @click="menuOpen = !menuOpen"
         >
           <span

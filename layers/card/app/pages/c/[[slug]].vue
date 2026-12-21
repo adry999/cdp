@@ -132,7 +132,7 @@ useSeoMeta({ robots: 'noindex, follow' })
     <section v-if="projects.length" class="mt-9" aria-labelledby="card-projects">
       <div class="flex items-baseline justify-between border-b border-ink pb-2.5">
         <h2 id="card-projects" class="m-0 eyebrow-sm font-normal text-muted">{{ t('card.projects') }}</h2>
-        <NuxtLink :to="localePath('proiecte')" class="eyebrow-sm text-signal-text no-underline hover:underline">
+        <NuxtLink :to="localePath('proiecte')" class="tap-y eyebrow-sm text-signal-text no-underline hover:underline">
           {{ t('card.allProjects') }} →
         </NuxtLink>
       </div>
@@ -155,11 +155,11 @@ useSeoMeta({ robots: 'noindex, follow' })
     </section>
 
     <nav :aria-label="t('card.links')" class="mt-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[13px]">
-      <NuxtLink :to="localePath('index')" class="text-ink underline decoration-signal decoration-2 underline-offset-[5px] hover:decoration-ink">
+      <NuxtLink :to="localePath('index')" class="tap-y text-ink underline decoration-signal decoration-2 underline-offset-[5px] hover:decoration-ink">
         {{ siteHost }}
       </NuxtLink>
       <span class="flex gap-4">
-        <a v-for="social in socials" :key="social.url" :href="social.url" target="_blank" rel="noopener" class="text-muted no-underline hover:text-ink">
+        <a v-for="social in socials" :key="social.url" :href="social.url" target="_blank" rel="noopener" class="tap-y text-muted no-underline hover:text-ink">
           {{ social.label }}
         </a>
       </span>
