@@ -159,13 +159,10 @@ test('EN dialog opens from /en and posts the English locale', async ({ page, con
   expect((body as { lang: string }).lang).toBe('en')
 })
 
-test('POST /api/contact rejects an invalid body and fakes success for the honeypot', async ({ request }) => {
-  const invalid = await request.post('/api/contact', { data: {} })
-  expect(invalid.status()).toBe(400)
-
-  const honeypot = await request.post('/api/contact', { data: { website: 'http://spam.example' } })
-  expect(honeypot.status()).toBe(200)
-  expect(await honeypot.json()).toEqual({ success: true })
+// The e2e build has no NUXT_TURNSTILE_SECRET_KEY; validation and the honeypot are covered by submitQualification.test.ts.
+test('POST /api/contact refuses submissions while Turnstile is not configured', async ({ request }) => {
+  const response = await request.post('/api/contact', { data: { website: 'http://spam.example' } })
+  expect(response.status()).toBe(503)
 })
 
 test('POST /api/contact is not found while the qualifier flag is off', async ({ request }) => {
