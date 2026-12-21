@@ -1,4 +1,5 @@
 import { notifyBestEffort } from '#layers/core/server/utils/notifyBestEffort'
+import { saveOrEmail } from '#layers/core/server/utils/saveOrEmail'
 import type { LeadRecord, LeadRepository, TeamNotifier, VisitorConfirmer } from '#layers/leads/server'
 import {
   buildQualificationSummary,
@@ -49,13 +50,12 @@ export async function submitQualification(
   const input = parseQualificationInput(raw)
   if (!input) return { outcome: 'invalid' }
 
-  if (!(await deps.checkRateLimit())) return { outcome: 'rate_limited' }
+  // The limit lives in the same database as the leads: when it is down, saveOrEmail still emails the lead.
+  if (!(await deps.checkRateLimit().catch(() => true))) return { outcome: 'rate_limited' }
 
   // Persisted before any notification attempt: a missing RESEND_API_KEY (or
   // any other delivery failure) must never lose the submission.
-  await deps.repository.insertLead(toLeadRecord(input))
-
-  await notifyBestEffort(deps.notify, buildQualificationSummary(input, deps.now()), 'qualifier')
+  await saveOrEmail(() => deps.repository.insertLead(toLeadRecord(input)), deps.notify, buildQualificationSummary(input, deps.now()), 'qualifier')
   await notifyBestEffort(deps.confirm, { to: input.email, lang: input.lang }, 'qualifier:confirmation')
 
   return { outcome: 'accepted' }

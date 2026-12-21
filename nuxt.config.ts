@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { crossLocalePageRedirects, redirectRouteRules } from './layers/core/shared/utils/localeRoutes'
 import { TECH_ICONS } from './layers/core/shared/utils/techIcons'
+import { IMAGE_SCREENS } from './layers/core/shared/utils/imageScreens'
 import { STACK_GROUP_ICONS } from './layers/content/domain/stack'
 import { CARD_ICONS } from './layers/card/domain/icons'
 import { THEME_INIT_SCRIPT } from './layers/core/shared/utils/theme'
@@ -54,10 +55,11 @@ const SUPABASE_BROWSER_PLUGIN = '@nuxtjs/supabase/dist/runtime/plugins/supabase.
 
 const STATIC_ASSET_CACHE = 'public, max-age=86400, stale-while-revalidate=604800'
 // Nitro's `swr: N` sends a bare `stale-while-revalidate` (no value), which proxies read as nothing; the
-// object form sends `stale-while-revalidate=86400`.
-const swrCache = (maxAge: number) => ({ cache: { swr: true, maxAge, staleMaxAge: 86400 } })
+// object form sends `stale-while-revalidate=<staleMaxAge>`. A week of stale pages rides out a long Supabase outage.
+const STALE_MAX_AGE = 7 * 86400
+const swrCache = (maxAge: number) => ({ cache: { swr: true, maxAge, staleMaxAge: STALE_MAX_AGE } })
 const hostSwrCache = (maxAge: number) => ({
-  cache: { swr: true, maxAge, staleMaxAge: 86400, varies: ['host'] },
+  cache: { swr: true, maxAge, staleMaxAge: STALE_MAX_AGE, varies: ['host'] },
 })
 
 const PRERENDERED_PAGE_CACHE = 's-maxage=3600, stale-while-revalidate=86400'
@@ -173,7 +175,7 @@ export default defineNuxtConfig({
     cronSecret: process.env.CRON_SECRET || '',
     // Secret that Cloudflare sends in `x-codepedia-origin`; requests without it get 403. Empty = check off. NUXT_ORIGIN_SECRET also overrides it at runtime, no rebuild needed.
     originSecret: process.env.NUXT_ORIGIN_SECRET || '',
-    // Cloudflare Turnstile on the public forms (/api/leads, /api/contact). Unset = no check, no widget.
+    // Cloudflare Turnstile on the public forms (/api/leads, /api/contact). Unset = both forms answer 503 in production (dev: no check, no widget).
     turnstileSecretKey: process.env.NUXT_TURNSTILE_SECRET_KEY || '',
     // Sitemap <lastmod> of the static pages (YYYY-MM-DD): they only change with a deploy.
     buildDate: new Date().toISOString().slice(0, 10),
@@ -303,22 +305,8 @@ export default defineNuxtConfig({
     // Project images are UI screenshots: at 75 the small text gets halos and thin grid lines disappear. 90 keeps
     // them, for about 15 KB more on a 1280px image.
     quality: 90,
-    // The `sizes` attributes in the components pick slot widths whose 1x and 2x are in this set. The wNNN keys only carry a width.
-    screens: {
-      sm: 640,
-      md: 768,
-      lg: 1024,
-      xl: 1280,
-      '2xl': 1536,
-      w320: 320,
-      w400: 400,
-      w480: 480,
-      w800: 800,
-      w960: 960,
-      w1600: 1600,
-      w1200: 1200,
-      w1920: 1920,
-    },
+    // Shared with the IPX guard (server/utils/ipxGuard.ts): the guard accepts exactly these widths and their 2x.
+    screens: IMAGE_SCREENS,
     // Project images live in Supabase Storage under unique paths. Supabase answers `no-cache`, so ipx falls back to max-age=300 and sharp
     // re-encodes every image every few minutes. Uploads never overwrite (layers/projects/server/services/projectMedia.ts), so a year is
     // safe. Only remote (http) sources: local public/ files keep their names and their default.

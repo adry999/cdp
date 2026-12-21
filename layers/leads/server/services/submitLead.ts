@@ -9,6 +9,7 @@ import {
   type LeadRecord,
 } from '#layers/leads/domain/lead'
 import { notifyBestEffort } from '#layers/core/server/utils/notifyBestEffort'
+import { saveOrEmail } from '#layers/core/server/utils/saveOrEmail'
 import type { TeamNotifier } from '#layers/leads/server/services/leadNotification'
 import type { VisitorConfirmer } from '#layers/leads/server/services/visitorConfirmation'
 
@@ -39,12 +40,12 @@ export async function submitLead(
   const errors = validateContactSubmission(submission)
   if (Object.keys(errors).length > 0) return { outcome: 'invalid', errors }
 
-  if (!(await deps.checkRateLimit())) return { outcome: 'rate_limited' }
+  // The limit lives in the same database as the leads: when it is down, saveOrEmail still emails the lead.
+  if (!(await deps.checkRateLimit().catch(() => true))) return { outcome: 'rate_limited' }
 
   const record = toLeadRecord(submission, referrer)
-  await deps.repository.insertLead(record)
-
-  await notifyBestEffort(
+  await saveOrEmail(
+    () => deps.repository.insertLead(record),
     deps.notify,
     {
       subject: `Solicitare nouă — ${record.name}`,
