@@ -28,6 +28,12 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
   Actions, `NUXT_PUBLIC_SUPABASE_ANON_KEY` primește cheia publică nouă (`sb_publishable_…`, aceeași
   ca în Hostinger). Confirmat în log-ul e2e de pe #235: `Legacy API keys are disabled`, deci
   `/api/projects` dă 500 și paginile cad. Apoi „Re-run failed jobs” pe PR-urile deschise și pe `main`.
+- **Copertele de prezentare pe site (cheile Supabase noi):** cele 7 coperte 1600×900 din portofoliu
+  (13.11) sunt deja pe R2 (`media.codepedia.md/<slug>/cover/<slug>-prezentare-coperta-1600x900.png`), dar
+  rândurile din `projects` arată încă capturile vechi. `.env` local are cheile legacy, dezactivate (401).
+  După ce `.env` primește `sb_publishable_…` și `sb_secret_…`, din `main`:
+  `node --env-file=.env ../logs/covers-2026-12-21/set-covers.ts check` (salvează copertele vechi pentru
+  revenire), apoi `… apply` (coperta + alt RO/EN din `imagini.md`, apoi golirea cache-ului pe ambele domenii).
 - **Release spre producție:** `production` n-a mai primit nimic din 2026-11-16 (98 de commituri în urma
   lui `main`), deci #230–#246 nu sunt publicate. După ce `main` e verde: PR `main` → `production`
   (`docs/DEPLOY_HOSTINGER.md`), redeploy pe rând pe cele două aplicații.
