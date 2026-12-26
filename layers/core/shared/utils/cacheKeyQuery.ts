@@ -27,13 +27,17 @@ function isQuerylessApi(pathname: string): boolean {
   return QUERYLESS_API_EXACT.includes(pathname) || QUERYLESS_API_PREFIXES.some((prefix) => pathname.startsWith(prefix))
 }
 
+const PAYLOAD_SUFFIX = '/_payload.json'
+
 /** Keeps only the parameters (with valid values) a page reads ("/proiecte?utm=1&tag=web#x" -> "/proiecte?tag=web"). */
 export function filterCacheKeyQuery(url: string): string {
   const queryStart = url.indexOf('?')
   if (queryStart === -1) return url
   const path = url.slice(0, queryStart)
   if (isQuerylessApi(path)) return path
-  const rules = Object.hasOwn(PAGE_QUERY_RULES, path) ? PAGE_QUERY_RULES[path] : undefined
+  // A page's payload (`/proiecte/_payload.json?tag=…`) is rendered from the same route and reads the same parameters.
+  const pagePath = path.endsWith(PAYLOAD_SUFFIX) ? path.slice(0, -PAYLOAD_SUFFIX.length) || '/' : path
+  const rules = Object.hasOwn(PAGE_QUERY_RULES, pagePath) ? PAGE_QUERY_RULES[pagePath] : undefined
   if (!rules) return path
   const params = new URLSearchParams(url.slice(queryStart + 1))
   const kept = new URLSearchParams()
@@ -46,7 +50,8 @@ export function filterCacheKeyQuery(url: string): string {
   return search ? `${path}?${search}` : path
 }
 
-const UNCACHED_PREFIXES = ['/api/', '/_nuxt/', '/_ipx/', '/_fonts/', '/admin/']
+// `/__nuxt_error?status=…` is how Nitro asks Nuxt for the error page: without its query a 404 renders as a generic error.
+const UNCACHED_PREFIXES = ['/__nuxt', '/api/', '/_nuxt/', '/_ipx/', '/_fonts/', '/admin/']
 const UNCACHED_EXACT = ['/api', '/admin']
 
 /** True for the cached pages and public API routes whose route-rule cache key should ignore stray parameters. */

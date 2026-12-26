@@ -24,7 +24,6 @@ export interface SiteSettings {
   responseTime: LocalizedText
   ndaNote: LocalizedText
   footerLine: LocalizedText
-  copyrightYear: number
 }
 
 /** The phone to show on a page in `locale`, or null where the site does not publish one. */

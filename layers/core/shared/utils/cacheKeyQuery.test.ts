@@ -81,9 +81,22 @@ describe('usesCacheKeyQuery', () => {
     expect(usesCacheKeyQuery('POST', '/api/projects?x=1')).toBe(false)
   })
 
+  it("keeps the query of Nuxt's internal routes, which carries the error status", () => {
+    expect(usesCacheKeyQuery('GET', '/__nuxt_error?status=404&url=/x')).toBe(false)
+    expect(usesCacheKeyQuery('GET', '/__nuxt_island/Card_1.json?props=%7B%7D')).toBe(false)
+  })
+
   it('skips other api routes, assets and admin', () => {
     for (const path of ['/api/blog?x=1', '/api/leads?x=1', '/_nuxt/a.js?v=1', '/_ipx/w_1/a.png?x=1', '/_fonts/a.woff2?x=1', '/admin/projects?x=1', '/admin?x=1']) {
       expect(usesCacheKeyQuery('GET', path)).toBe(false)
     }
+  })
+})
+
+describe('filterCacheKeyQuery on payloads', () => {
+  it('applies the page rules to its payload', () => {
+    expect(filterCacheKeyQuery('/proiecte/_payload.json?tag=web-app&_b=abc')).toBe('/proiecte/_payload.json?tag=web-app')
+    expect(filterCacheKeyQuery('/en/work/_payload.json?r=9190&_b=abc')).toBe('/en/work/_payload.json')
+    expect(filterCacheKeyQuery('/_payload.json?utm_source=x')).toBe('/_payload.json')
   })
 })
