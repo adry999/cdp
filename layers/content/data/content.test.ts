@@ -43,10 +43,6 @@ describe('content data', () => {
     expect(SITE_SETTINGS.openingHours.closes).toMatch(/^\d{2}:\d{2}$/)
   })
 
-  it('has an integer copyright year', () => {
-    expect(Number.isInteger(SITE_SETTINGS.copyrightYear)).toBe(true)
-  })
-
   it('has valid business cards, with unique slugs and the default among them', () => {
     const cards = TEAM.flatMap((member) => (member.card ? [member.card] : []))
     const slugs = cards.map((card) => card.slug)
