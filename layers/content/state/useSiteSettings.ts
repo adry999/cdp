@@ -5,6 +5,8 @@ import { publicPhone } from '#layers/content/domain/siteSettings'
 // Localises `data/siteSettings.ts`.
 export function useSiteSettings() {
   const { locale } = useI18n()
+  // In the payload, so a page rendered before New Year hydrates with the year it was rendered with.
+  const copyrightYear = useState('copyright-year', () => new Date().getFullYear())
 
   return computed(() => ({
     contactEmail: SITE_SETTINGS.contactEmail,
@@ -17,6 +19,6 @@ export function useSiteSettings() {
     responseTime: pick(SITE_SETTINGS.responseTime.ro, SITE_SETTINGS.responseTime.en, locale.value),
     ndaNote: pick(SITE_SETTINGS.ndaNote.ro, SITE_SETTINGS.ndaNote.en, locale.value),
     footerLine: pick(SITE_SETTINGS.footerLine.ro, SITE_SETTINGS.footerLine.en, locale.value),
-    copyrightYear: SITE_SETTINGS.copyrightYear,
+    copyrightYear: copyrightYear.value,
   }))
 }

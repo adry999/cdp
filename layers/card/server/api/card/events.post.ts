@@ -1,3 +1,4 @@
+import { readLimitedBody } from '#layers/core/server/utils/readLimitedBody'
 import { resolveClientIp } from '#layers/core/server/utils/resolveClientIp'
 import { TEAM } from '#layers/content/server'
 import { createWindowLimiter, type RawCardEvent } from '#layers/card/domain/cardEvents'
@@ -10,7 +11,7 @@ const KNOWN_SLUGS = TEAM.flatMap((member) => (member.card ? [member.card.slug] :
 
 // Sent with navigator.sendBeacon from /c: the answer is never read, so it carries no body.
 export default defineEventHandler(async (event) => {
-  const raw = ((await readBody<RawCardEvent | null>(event).catch(() => null)) ?? {}) as RawCardEvent
+  const raw = ((await readLimitedBody(event).catch(() => null)) ?? {}) as RawCardEvent
   const ip = resolveClientIp(getHeaders(event), () => getRequestIP(event))
   const result = await recordCardEvent(raw, {
     knownSlugs: KNOWN_SLUGS,
