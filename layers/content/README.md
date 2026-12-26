@@ -19,8 +19,7 @@ and about pillars — each joining structural defs here with
   `home.about`.
 
 `data/content.test.ts` fails if a localized field is missing one language, if
-`FAQS` is empty, if `contactEmail` isn't a valid address, or if
-`copyrightYear` isn't an integer.
+`FAQS` is empty, or if `contactEmail` isn't a valid address.
 
 None of this content is read from Supabase. The `services`, `service_items`,
 `stack_groups`, `process_steps`, `faqs` and `site_settings` tables do not feed
@@ -32,7 +31,7 @@ the public site.
   localized to the active locale.
 - `useSiteSettings()` → `ComputedRef<{ contactEmail, hours, responseTime,
   ndaNote, footerLine, copyrightYear }>`, localized fields resolved to the
-  active locale.
+  active locale. `copyrightYear` is the current year, not a setting.
 - `TEAM`, `DEFAULT_CARD_SLUG`, `TeamMember`, `TeamCard` — the team (`data/team.ts`); a member with
   `card` has a business-card page `/c/<slug>` (`layers/card`), and `DEFAULT_CARD_SLUG` is the one `/c`
   opens. `TEAM`, `DEFAULT_CARD_SLUG` and the two types are also exported from `server/index.ts`, for the
