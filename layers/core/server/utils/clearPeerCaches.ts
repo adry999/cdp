@@ -17,9 +17,13 @@ export async function clearPeerCaches(input: {
 }): Promise<{ cleared: number; failed: number }> {
   const hosts = new Set([input.origins.ro, input.origins.en].map((origin) => new URL(origin).host))
   const current = input.currentHost?.toLowerCase()
-  if (!current || !hosts.has(current) || !input.secret) return { cleared: 0, failed: 0 }
+  if (!current || !hosts.has(current)) return { cleared: 0, failed: 0 }
 
   const peers = [...hosts].filter((host) => host !== current)
+  if (!input.secret) {
+    console.warn('[admin] peer cache clear skipped: CRON_SECRET is not set')
+    return { cleared: 0, failed: peers.length }
+  }
   const results = await Promise.allSettled(
     peers.map((host) => input.post(`https://${host}${PEER_CACHE_CLEAR_PATH}`, `Bearer ${input.secret}`)),
   )
