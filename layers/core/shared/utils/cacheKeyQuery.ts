@@ -50,7 +50,8 @@ export function filterCacheKeyQuery(url: string): string {
   return search ? `${path}?${search}` : path
 }
 
-const UNCACHED_PREFIXES = ['/api/', '/_nuxt/', '/_ipx/', '/_fonts/', '/admin/']
+// `/__nuxt_error?status=…` is how Nitro asks Nuxt for the error page: without its query a 404 renders as a generic error.
+const UNCACHED_PREFIXES = ['/__nuxt', '/api/', '/_nuxt/', '/_ipx/', '/_fonts/', '/admin/']
 const UNCACHED_EXACT = ['/api', '/admin']
 
 /** True for the cached pages and public API routes whose route-rule cache key should ignore stray parameters. */
