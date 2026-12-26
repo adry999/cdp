@@ -142,7 +142,7 @@ useSeoMeta({ robots: 'noindex, follow' })
             :to="localePath({ name: 'proiecte-slug', params: { slug: project.slug } })"
             class="group grid grid-cols-[clamp(112px,32vw,148px)_1fr] items-center gap-4 py-4 text-ink no-underline hover:no-underline"
           >
-            <MediaFrame ratio="16/10" :src="project.coverPath ?? undefined" :alt="project.coverAlt" sizes="320:296px" />
+            <MediaFrame ratio="16/10" :src="project.coverPath ?? undefined" :alt="project.coverAlt" sizes="320:320px" />
             <span class="min-w-0">
               <span class="block eyebrow-sm text-muted">{{ project.kind }}</span>
               <span class="mt-1.5 block text-[17px] font-medium leading-[1.25] transition-colors duration-[120ms] group-hover:text-signal-text">

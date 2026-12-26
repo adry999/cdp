@@ -7,7 +7,7 @@ const props = withDefaults(
     src?: string
     alt?: string
     label?: string
-    /** @nuxt/image syntax: every entry needs a screen key, a name from image.screens or a viewport width (320:400px 1024:380px), or it is ignored. */
+    /** @nuxt/image syntax: every entry needs a screen key, a name from image.screens or a viewport width (320:400px 1024:400px), or it is ignored. */
     sizes?: string
     priority?: boolean
   }>(),

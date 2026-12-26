@@ -20,6 +20,8 @@ export default defineEventHandler(async (event) => {
     ...(config.turnstileSecretKey && config.public.turnstileSiteKey ? [] : ['turnstile']),
     // Resend's sandbox sender only delivers to the Resend account owner.
     ...(config.resendApiKey && !config.mailFrom.endsWith('@resend.dev>') ? [] : ['mail']),
+    // Without it the origin guard is off, and the Hostinger origin answers around Cloudflare.
+    ...(config.originSecret ? [] : ['origin']),
   ]
   if (missing.length) {
     console.warn('[health] missing config:', missing.join(', '))

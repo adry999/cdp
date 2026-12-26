@@ -1,4 +1,4 @@
-import { IMAGE_SCREENS } from '#layers/core/shared/utils/imageScreens'
+import { IMAGE_QUALITY, IMAGE_SCREENS } from '#layers/core/shared/utils/imageScreens'
 
 // Every width NuxtImg asks for: each screen at 1x and 2x (the og:image uses w_1200).
 const WIDTHS = new Set(Object.values(IMAGE_SCREENS).flatMap((width) => [width, width * 2]))
@@ -16,7 +16,7 @@ function isAllowedModifier(modifier: string): boolean {
   const value = modifier.slice(separator + 1)
   if (separator < 1) return false
   if (key === 'f') return value === 'webp'
-  if (key === 'q') return value === '75'
+  if (key === 'q') return value === String(IMAGE_QUALITY)
   if (key === 'w') return WIDTHS.has(toInt(value))
   if (key === 's') {
     const [width, height] = value.split('x').map(toInt) as [number, number]

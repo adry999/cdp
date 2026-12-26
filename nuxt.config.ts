@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { crossLocalePageRedirects, redirectRouteRules } from './layers/core/shared/utils/localeRoutes'
 import { TECH_ICONS } from './layers/core/shared/utils/techIcons'
-import { IMAGE_SCREENS } from './layers/core/shared/utils/imageScreens'
+import { IMAGE_QUALITY, IMAGE_SCREENS } from './layers/core/shared/utils/imageScreens'
 import { STACK_GROUP_ICONS } from './layers/content/domain/stack'
 import { CARD_ICONS } from './layers/card/domain/icons'
 import { THEME_INIT_SCRIPT } from './layers/core/shared/utils/theme'
@@ -302,9 +302,7 @@ export default defineNuxtConfig({
   image: {
     // Supabase stays until every image row points at R2.
     domains: [supabaseHost, mediaHost].filter((host): host is string => !!host),
-    // Project images are UI screenshots: at 75 the small text gets halos and thin grid lines disappear. 90 keeps
-    // them, for about 15 KB more on a 1280px image.
-    quality: 90,
+    quality: IMAGE_QUALITY,
     // Shared with the IPX guard (server/utils/ipxGuard.ts): the guard accepts exactly these widths and their 2x.
     screens: IMAGE_SCREENS,
     // Project images live in Supabase Storage under unique paths. Supabase answers `no-cache`, so ipx falls back to max-age=300 and sharp
