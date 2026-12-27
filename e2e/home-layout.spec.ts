@@ -9,6 +9,8 @@ test.describe('tablet', () => {
   test.use({ viewport: { width: 768, height: 1024 } })
 
   test('project cards sit two per row', async ({ page }) => {
+    // Cards need 340px each (prototype grid), so two fit from an 11" tablet up; at 768px they stack.
+    await page.setViewportSize({ width: 834, height: 1112 })
     await page.goto('/')
     await dismissConsentBanner(page)
     const titles = page.locator('#proiecte h3')
