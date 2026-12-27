@@ -53,6 +53,13 @@ describe('submitLead', () => {
     expect(deps.repository.insertLead).not.toHaveBeenCalled()
   })
 
+  it('accepts the lead when the rate limit cannot be checked', async () => {
+    const { deps, savedRecords } = buildDeps({ checkRateLimit: vi.fn(async () => { throw new Error('database down') }) })
+    const result = await submitLead(buildContactSubmission(), null, deps)
+    expect(result).toEqual({ outcome: 'accepted' })
+    expect(savedRecords).toHaveLength(1)
+  })
+
   it('saves the lead and notifies the team on a valid submission', async () => {
     const { deps, savedRecords } = buildDeps()
     const result = await submitLead(buildContactSubmission({ company: 'Acme' }), 'https://codepedia.md/', deps)

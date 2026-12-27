@@ -45,10 +45,18 @@ export async function verifyTurnstile(check: TurnstileCheck): Promise<boolean> {
   }
 }
 
-/** 403 unless the request carries a valid token for `action`. Off (no check) while NUXT_TURNSTILE_SECRET_KEY is unset. */
+/**
+ * 403 unless the request carries a valid token for `action`. Without NUXT_TURNSTILE_SECRET_KEY a production
+ * build refuses every submission (503): a deploy that lost the key must not open the forms to bots.
+ * `npm run dev` skips the check.
+ */
 export async function requireTurnstile(event: H3Event, action: string): Promise<void> {
   const secret = useRuntimeConfig(event).turnstileSecretKey
-  if (!secret) return
+  if (!secret) {
+    if (import.meta.dev) return
+    console.error(`[turnstile] ${event.method} ${getRequestURL(event).pathname}: NUXT_TURNSTILE_SECRET_KEY is not set`)
+    throw createError({ statusCode: 503, statusMessage: 'Verification unavailable' })
+  }
   const origins = getSiteOrigins(event)
   const hostnames = [origins.en, origins.ro].map((origin) => new URL(origin).hostname)
   // `npm run dev` serves localhost while .env names the production domains; a production build never accepts it.
