@@ -68,6 +68,8 @@ jobs:
 
       - name: Start local Supabase
         run: |
+          # The seeds predate the move of the project images to R2 and still name the old storage host.
+          sed -i -E "s#https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/project-media#$NUXT_PUBLIC_MEDIA_URL#g" supabase/migrations/*.sql
           npx --yes supabase@3.8.0 start -x realtime,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
           npx --yes supabase@3.8.0 status -o env > "$RUNNER_TEMP/supabase.env"
           url=$(sed -nE 's/^API_URL="?([^"]*)"?$/\1/p' "$RUNNER_TEMP/supabase.env")
