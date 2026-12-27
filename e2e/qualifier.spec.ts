@@ -208,7 +208,7 @@ test('qualifier opened from the mobile menu returns focus to the menu toggle on 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/servicii/aplicatie-web')
   await dismissConsentBanner(page)
-  const toggle = page.locator('header button[aria-controls="site-mobile-menu"]')
+  const toggle = page.locator('header button[aria-label="Meniu"]')
   await toggle.click()
   await page.locator('#site-mobile-menu').getByText(/Discută un proiect/).click()
   const dialog = page.getByRole('dialog', { name: DIALOG_NAME })
