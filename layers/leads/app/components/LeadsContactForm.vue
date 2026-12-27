@@ -265,7 +265,7 @@ watch(status, (value) => {
     </div>
 
     <div class="flex flex-col gap-4" :class="isModal && 'sm:flex-row sm:flex-wrap sm:items-center sm:justify-between'">
-      <p class="m-0 text-xs text-muted" :class="isModal && 'max-w-[34ch]'">
+      <p class="m-0 text-muted" :class="isModal ? 'max-w-[34ch] text-[13px] leading-normal' : 'text-xs'">
         {{ t('home.contact.form.privacyNotice') }}
         <!-- A new tab, so the draft on this page stays where it is. -->
         <NuxtLink :to="localePath('confidentialitate')" target="_blank" rel="noopener" class="tap-y-inline text-ink underline">{{

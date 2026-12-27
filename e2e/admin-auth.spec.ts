@@ -34,7 +34,7 @@ test('the login page loads the Supabase client and reports wrong credentials', a
   await page.waitForLoadState('networkidle')
   await page.getByLabel('Email').fill('e2e@example.invalid')
   await page.getByLabel('Parolă').fill('not-a-real-password')
-  await page.getByRole('button', { name: 'Autentificare' }).click()
+  await page.getByRole('button', { name: 'Intră' }).click()
 
   await expect(page.getByText('Email sau parolă greșită.')).toBeVisible()
 })

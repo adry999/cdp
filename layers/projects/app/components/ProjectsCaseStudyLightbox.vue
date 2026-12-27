@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { shotCaptions } from '#layers/projects/domain/caseStudySections'
+import { shotAlt, shotCaptions } from '#layers/projects/domain/caseStudySections'
 
 const props = defineProps<{
   shots: { path: string; alt: string }[]
@@ -88,7 +88,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onArrowKeys))
           <NuxtImg
             :key="current.path"
             :src="current.path"
-            :alt="current.alt"
+            :alt="shotAlt(current.alt, `${t('caseStudy.sections.gallery.label')} ${(index ?? 0) + 1}`)"
             :width="1600"
             :height="900"
             sizes="320:400px 480:640px 640:800px 768:960px 1024:1280px 1280:1600px"

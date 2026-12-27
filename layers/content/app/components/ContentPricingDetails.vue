@@ -33,6 +33,7 @@ const PLAN_IDS = ['maintenance', 'continuous'] as const
 <template>
   <div>
     <SiteSection :label="t('pricing.included.label')" inverted>
+      <h2 class="sr-only">{{ t('pricing.included.label') }}</h2>
       <div class="grid grid-fit-safe-240 gap-x-6 gap-y-8">
         <div v-for="item in included" :key="item.title">
           <h3 class="m-0 text-lg font-medium tracking-[-0.02em]">{{ item.title }}</h3>

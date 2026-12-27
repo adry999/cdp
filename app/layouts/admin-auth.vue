@@ -3,7 +3,7 @@ useSeoMeta({ robots: 'noindex, nofollow' })
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center bg-paper px-gutter">
+  <main class="flex min-h-screen items-center justify-center bg-paper px-gutter">
     <slot />
-  </div>
+  </main>
 </template>

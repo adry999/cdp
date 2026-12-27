@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { localeLinkHref, toSiteOrigins } from '#layers/core/shared/utils/siteOrigins'
+
 const { locale } = useI18n()
 const { setLocaleOverride } = useLocaleOverride()
 const localePath = useLocalePath()
@@ -6,6 +8,7 @@ const switchLocalePath = useSwitchLocalePath()
 const getRouteBaseName = useRouteBaseName()
 const route = useRoute()
 const slugs = useLocalizedSlugs()
+const origins = toSiteOrigins(useRuntimeConfig().public)
 
 const LANGS = ['ro', 'en'] as const
 const linkClass = 'flex min-h-11 min-w-11 items-center justify-center no-underline hover:no-underline nav:min-h-8 nav:min-w-8'
@@ -17,17 +20,26 @@ const linkClass = 'flex min-h-11 min-w-11 items-center justify-center no-underli
 // rendered on the server too and crawlers without JS can follow them.
 const isSlugRoute = computed(() => route.params.slug !== undefined)
 const mounted = ref(false)
+// The host is read in the browser: a cached render has no request host (Nitro keeps only `varies` headers).
+const host = ref<string | null>(null)
 onMounted(() => {
   mounted.value = true
+  host.value = window.location.host
 })
 const linksReady = computed(() => !isSlugRoute.value || mounted.value)
 
-function targetFor(lang: (typeof LANGS)[number]): string {
+function pathFor(lang: (typeof LANGS)[number]): string {
   const baseName = getRouteBaseName(route)
   if (slugs.value && typeof baseName === 'string') {
     return localePath({ name: baseName, params: { slug: slugs.value[lang] }, query: route.query }, lang)
   }
   return switchLocalePath(lang)
+}
+
+// Each language has its own domain: once mounted, the other one's link is absolute, a full page load
+// there. Before that (and without JS) it stays relative; the server answers it with a 301 to that domain.
+function targetFor(lang: (typeof LANGS)[number]): string {
+  return localeLinkHref(origins, host.value, lang, pathFor(lang))
 }
 </script>
 

@@ -59,7 +59,8 @@ function toggleForgot() {
   <div class="w-full max-w-[380px]">
     <img src="/brand/codepedia-wordmark.svg" alt="CODEPEDIA" width="183" height="18" class="mx-auto mb-8 block h-[18px] w-auto dark:hidden" >
     <img src="/brand/codepedia-wordmark-on-dark.svg" alt="CODEPEDIA" width="183" height="18" class="mx-auto mb-8 hidden h-[18px] w-auto dark:block" >
-    <form v-if="forgot" class="rounded border border-hairline p-7" @submit.prevent="handleReset">
+    <form v-if="forgot" class="rounded border border-hairline p-8" @submit.prevent="handleReset">
+      <h1 class="m-0 mb-5 text-[22px] font-medium tracking-[-0.02em]">Resetare parolă</h1>
       <AdminField id="email" v-model="email" label="Email" type="email" autocomplete="email" required />
       <p v-if="error" class="mt-3 eyebrow text-signal-text">{{ error }}</p>
       <p v-if="notice" role="status" class="mt-3 text-sm text-muted">{{ notice }}</p>
@@ -67,12 +68,13 @@ function toggleForgot() {
         {{ loading ? 'Se trimite…' : 'Trimite linkul de resetare' }}
       </AppButton>
     </form>
-    <form v-else class="rounded border border-hairline p-7" @submit.prevent="handleSubmit">
+    <form v-else class="rounded border border-hairline p-8" @submit.prevent="handleSubmit">
+      <h1 class="m-0 mb-5 text-[22px] font-medium tracking-[-0.02em]">Autentificare</h1>
       <AdminField id="email" v-model="email" label="Email" type="email" autocomplete="email" required />
-      <AdminField id="password" v-model="password" class="mt-5" label="Parolă" type="password" autocomplete="current-password" required />
+      <AdminField id="password" v-model="password" class="mt-3.5" label="Parolă" type="password" autocomplete="current-password" required />
       <p v-if="error" class="mt-3 eyebrow text-signal-text">{{ error }}</p>
       <AppButton type="submit" variant="ink" class="mt-6 w-full text-center" :disabled="loading">
-        {{ loading ? 'Se autentifică…' : 'Autentificare' }}
+        {{ loading ? 'Se autentifică…' : 'Intră' }}
       </AppButton>
     </form>
     <button type="button" class="mx-auto mt-5 block eyebrow text-muted underline" @click="toggleForgot">

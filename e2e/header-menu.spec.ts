@@ -113,7 +113,7 @@ test.describe('mobile', () => {
   test('the menu CTA stays on screen, at the bottom', async ({ page }) => {
     await page.goto('/')
     await dismissConsentBanner(page)
-    await page.locator('header button[aria-controls="site-mobile-menu"]').click()
+    await page.locator('header button[aria-label="Meniu"]').click()
 
     const cta = page.locator('#site-mobile-menu').getByText(/Discută un proiect/)
     await expect(cta).toBeVisible()
@@ -126,7 +126,7 @@ test.describe('mobile', () => {
   test('main and footer are inert only while the menu is open', async ({ page }) => {
     await page.goto('/')
     await dismissConsentBanner(page)
-    const toggle = page.locator('header button[aria-controls="site-mobile-menu"]')
+    const toggle = page.locator('header button[aria-label="Meniu"]')
     await expect(page.locator('main')).not.toHaveAttribute('inert', /.*/)
 
     await toggle.click()
@@ -167,7 +167,7 @@ test.describe('compact header CTA', () => {
     await expect(page.getByRole('banner')).toHaveJSProperty('offsetHeight', 54)
 
     const box = (await compactCta(page).boundingBox())!
-    const burger = (await page.locator('header button[aria-controls="site-mobile-menu"]').boundingBox())!
+    const burger = (await page.locator('header button[aria-label="Meniu"]').boundingBox())!
     expect(box.x + box.width).toBeLessThanOrEqual(burger.x)
 
     await compactCta(page).click()
@@ -194,7 +194,7 @@ test.describe('compact header CTA', () => {
     await scrollDown(page)
     await expect(compactCta(page)).toBeVisible()
 
-    const toggle = page.locator('header button[aria-controls="site-mobile-menu"]')
+    const toggle = page.locator('header button[aria-label="Meniu"]')
     await toggle.click()
     await expect(page.locator('#site-mobile-menu')).toBeVisible()
     await expect(compactCta(page)).toHaveCount(0)
@@ -219,7 +219,7 @@ test.describe('short phone', () => {
   test('the menu scrolls under an opaque header row and above a solid CTA band', async ({ page }) => {
     await page.goto('/')
     await dismissConsentBanner(page)
-    await page.locator('header button[aria-controls="site-mobile-menu"]').click()
+    await page.locator('header button[aria-label="Meniu"]').click()
     const panel = page.locator('#site-mobile-menu')
     await expect(panel).toBeVisible()
 

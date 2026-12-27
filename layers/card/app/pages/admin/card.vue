@@ -17,7 +17,7 @@ const KIND_LABELS: Record<CardEventKind, string> = {
 
 <template>
   <div>
-    <AdminTopbar title="Cărți de vizită" />
+    <AdminTopbar title="Cărți de vizită" :alert="!!loadError" />
 
     <div class="flex-1 overflow-y-auto px-6 py-6">
       <div class="mb-4 flex gap-2">

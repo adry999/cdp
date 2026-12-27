@@ -7,8 +7,10 @@ const props = withDefaults(
     href?: string
     type?: 'button' | 'submit'
     disabled?: boolean
+    /** On a `bg-inverse` section: the signal hover turns light instead of melting into the dark block. */
+    inverted?: boolean
   }>(),
-  { variant: 'ink', href: undefined, type: 'button', disabled: false },
+  { variant: 'ink', href: undefined, type: 'button', disabled: false, inverted: false },
 )
 
 const base =
@@ -21,7 +23,8 @@ const variantClass = computed(() => {
   if (props.variant === 'ink') {
     return `${base} bg-ink px-[22px] py-[14px] text-paper hover:bg-signal hover:text-on-signal`
   }
-  return `${base} bg-signal px-[22px] py-[14px] text-on-signal hover:bg-ink hover:text-paper`
+  const hover = props.inverted ? 'hover:bg-on-inverse hover:text-inverse' : 'hover:bg-ink hover:text-paper'
+  return `${base} bg-signal px-[22px] py-[14px] text-on-signal ${hover}`
 })
 
 // <script setup> components are closed by default — a parent's template ref

@@ -71,13 +71,15 @@ async function handleSubmit() {
   <div class="w-full max-w-[380px]">
     <img src="/brand/codepedia-wordmark.svg" alt="CODEPEDIA" width="183" height="18" class="mx-auto mb-8 block h-[18px] w-auto dark:hidden" >
     <img src="/brand/codepedia-wordmark-on-dark.svg" alt="CODEPEDIA" width="183" height="18" class="mx-auto mb-8 hidden h-[18px] w-auto dark:block" >
-    <div v-if="linkInvalid" class="rounded border border-hairline p-7">
+    <div v-if="linkInvalid" class="rounded border border-hairline p-8">
+      <h1 class="m-0 mb-5 text-[22px] font-medium tracking-[-0.02em]">Parolă nouă</h1>
       <p class="text-[15px]">
         Linkul de resetare nu e valid sau a expirat. Cere unul nou și deschide-l în același browser.
       </p>
       <AppButton href="/admin/login" variant="ink" class="mt-6 w-full text-center">Înapoi la autentificare</AppButton>
     </div>
-    <form v-else class="rounded border border-hairline p-7" @submit.prevent="handleSubmit">
+    <form v-else class="rounded border border-hairline p-8" @submit.prevent="handleSubmit">
+      <h1 class="m-0 mb-5 text-[22px] font-medium tracking-[-0.02em]">Parolă nouă</h1>
       <AdminField
         id="new-password"
         v-model="password"

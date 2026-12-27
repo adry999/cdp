@@ -20,12 +20,20 @@ describe('clearPeerCaches', () => {
     expect(post).toHaveBeenCalledWith('https://codepedia.md/api/cache-clear', 'Bearer s3cret')
   })
 
-  it('never reaches production from localhost, a preview host or without a secret', async () => {
-    for (const [host, secret] of [['localhost:3000', 's3cret'], ['preview.example.test', 's3cret'], ['codepedia.md', ''], [undefined, 's3cret']] as const) {
+  it('never reaches production from localhost or a preview host', async () => {
+    for (const [host, secret] of [['localhost:3000', 's3cret'], ['preview.example.test', 's3cret'], [undefined, 's3cret']] as const) {
       const { post, result } = run(host, secret)
       expect(await result).toEqual({ cleared: 0, failed: 0 })
       expect(post).not.toHaveBeenCalled()
     }
+  })
+
+  it('counts every peer as failed when the secret is missing, so the admin sees the warning', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const { post, result } = run('codepedia.md', '')
+    expect(await result).toEqual({ cleared: 0, failed: 1 })
+    expect(post).not.toHaveBeenCalled()
+    warn.mockRestore()
   })
 
   it('counts a failed peer without throwing', async () => {

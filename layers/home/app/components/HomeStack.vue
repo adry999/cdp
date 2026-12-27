@@ -18,7 +18,7 @@ const cards = computed(() =>
   }),
 )
 
-const { el: sectionEl, isVisible: drawn, hasMounted: mounted } = useReveal({ once: true })
+const { el: sectionEl, isVisible: drawn, armed } = useReveal({ once: true })
 </script>
 
 <template>
@@ -28,17 +28,16 @@ const { el: sectionEl, isVisible: drawn, hasMounted: mounted } = useReveal({ onc
     </h2>
     <p class="mb-0 mt-4 max-w-[62ch] text-base text-muted">{{ t('home.stack.subtitle') }}</p>
 
-    <div ref="sectionEl" class="mt-[clamp(28px,3vw,40px)] grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div ref="sectionEl" class="mt-[clamp(28px,3vw,40px)] grid grid-fit-safe-340 gap-6">
       <article
         v-for="(card, i) in cards"
         :key="card.id"
-        class="group @container flex flex-col rounded border bg-paper p-[clamp(20px,2.5vw,28px)] transition-all hover:-translate-y-1 hover:border-signal/30 hover:shadow-lg hover:shadow-signal/5 motion-reduce:hover:translate-y-0"
+        class="group @container flex flex-col rounded border border-hairline bg-paper p-[clamp(20px,2.5vw,28px)] transition-all hover:-translate-y-1 hover:border-signal/30 hover:shadow-lg hover:shadow-signal/5 motion-reduce:hover:translate-y-0"
         :class="[
-          mounted && !drawn ? 'opacity-0 translate-y-6' : 'opacity-100',
-          mounted && drawn ? 'duration-700 ease-out' : 'duration-300',
-          drawn ? 'border-hairline' : 'border-transparent'
+          armed && !drawn ? 'opacity-0 translate-y-6' : 'opacity-100',
+          armed && drawn ? 'duration-700 ease-out' : 'duration-300'
         ]"
-        :style="{ transitionDelay: mounted && drawn ? `${i * 120}ms` : '0ms' }"
+        :style="{ transitionDelay: armed && drawn ? `${i * 120}ms` : '0ms' }"
       >
         <header class="flex items-center gap-3">
           <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-hairline text-muted transition-colors duration-300 group-hover:border-signal/40 group-hover:text-signal">

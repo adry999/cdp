@@ -16,7 +16,7 @@ const list = computed(() =>
 )
 const ndaNote = computed(() => settings.value.ndaNote)
 const hasMore = computed(() => allRows.value.length > list.value.length)
-const { el: gridEl, isVisible, hasMounted } = useReveal({ threshold: 0.1, once: true })
+const { el: gridEl, isVisible, armed } = useReveal({ threshold: 0.1, once: true })
 </script>
 
 <template>
@@ -25,17 +25,17 @@ const { el: gridEl, isVisible, hasMounted } = useReveal({ threshold: 0.1, once: 
       {{ t('home.work.title') }}
     </h2>
     <p class="mb-0 mt-4 max-w-[60ch] text-base text-muted">{{ t('home.work.intro') }}</p>
-    <div ref="gridEl" class="mt-[clamp(28px,3vw,40px)] grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div ref="gridEl" class="mt-[clamp(28px,3vw,40px)] grid grid-fit-safe-340 gap-4">
       <ProjectsCard 
         v-for="(project, i) in list" 
         :key="project.slug" 
         :project="project" 
         class="transition-all"
         :class="[
-          hasMounted && !isVisible ? 'opacity-0 translate-y-6' : 'opacity-100',
-          hasMounted && isVisible ? 'duration-700 ease-out' : 'duration-300'
+          armed && !isVisible ? 'opacity-0 translate-y-6' : 'opacity-100',
+          armed && isVisible ? 'duration-700 ease-out' : 'duration-300'
         ]"
-        :style="{ transitionDelay: hasMounted && isVisible ? `${i * 120}ms` : '0ms' }"
+        :style="{ transitionDelay: armed && isVisible ? `${i * 120}ms` : '0ms' }"
       />
     </div>
     <div v-if="ndaNote || hasMore" class="mt-5 flex flex-wrap items-center justify-between gap-3">
