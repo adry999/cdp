@@ -17,7 +17,7 @@ Actualizat: 2026-12-27.
 Intrate pe `main` din 2026-12-11: #237, #239–#242, #245, #246 și #250 (lotul #236, #248, #249).
 Toate cu `e2e` roșu (secretul CI), deci nimic din ele nu e verificat de testele de browser.
 
-De închis: #235 (Gate Runner), înlocuit de #249, deja pe `main`.
+Închis fără merge pe 2026-12-27: #235 (Gate Runner), înlocuit de #249; branch-ul e șters.
 
 Curățenia din 2026-12-21: șterse `feat/oferta-10` (identic cu #244) și `fix/persistent-swr-cache` (#163,
 commitul rămas era deja pe `main`); `dev` local adus la zi; arhivele din `assets/proiecte-portfolio/`
@@ -30,7 +30,7 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
 
 - **Secretul CI (blochează toate PR-urile):** în GitHub → Settings → Secrets and variables →
   Actions, `NUXT_PUBLIC_SUPABASE_ANON_KEY` primește cheia publică nouă (`sb_publishable_…`, aceeași
-  ca în Hostinger). Confirmat în log-ul e2e de pe #235: `Legacy API keys are disabled`, deci
+  ca în Hostinger). Neschimbat la 2026-12-27 (log-ul e2e de pe #243): `Legacy API keys are disabled`, deci
   `/api/projects` dă 500 și paginile cad. Apoi „Re-run failed jobs” pe PR-urile deschise și pe `main`.
 - **Copertele de prezentare pe site (cheile Supabase noi):** cele 7 coperte 1600×900 din portofoliu
   (13.11) sunt deja pe R2 (`media.codepedia.md/<slug>/cover/<slug>-prezentare-coperta-1600x900.png`), dar
