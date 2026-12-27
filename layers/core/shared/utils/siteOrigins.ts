@@ -18,3 +18,15 @@ export function originForHost(origins: SiteOrigins, host: string | null | undefi
   const normalized = host.toLowerCase().replace(/^www\./, '')
   return [origins.en, origins.ro].find((origin) => new URL(origin).host.replace(/^www\./, '') === normalized)
 }
+
+/**
+ * Where a link to `path` in `locale` points when the page is served on `host`: the path itself while the
+ * target locale lives on that same domain (or on a preview URL, localhost), else the absolute URL on the
+ * locale's official domain. A relative RO link on the EN domain would render the Romanian page there on
+ * the client, and the server would 301 it to the RO domain on the next load.
+ */
+export function localeLinkHref(origins: SiteOrigins, host: string | null | undefined, locale: 'ro' | 'en', path: string): string {
+  const current = originForHost(origins, host)
+  if (!current || origins.ro === origins.en || current === origins[locale]) return path
+  return `${origins[locale]}${path}`
+}

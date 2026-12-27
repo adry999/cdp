@@ -22,5 +22,4 @@ export const SITE_SETTINGS: SiteSettings = {
     en: 'Some projects are under NDA. Detailed references available on the diagnostic call.',
   },
   footerLine: { ro: 'Codepedia SRL', en: 'Codepedia SRL' },
-  copyrightYear: 2026,
 }
