@@ -11,11 +11,11 @@ Actualizat: 2026-12-27.
 | Ce | Cine | Branch / PR | Stare |
 |---|---|---|---|
 | Oferta -10% cu captare de lead-uri și statistici | cloud | `feat/offer-discount`, #244 → `dev`, draft | Conflicte cu `dev`. Așteaptă decizia proprietarului: se face oferta sau nu |
-| Fiabilitate: Turnstile obligatoriu în producție, `/api/health` semnalează cheile lipsă, răspuns ieftin la scanere și la variante `/_ipx` necerute, salvare sau email | local | `fix/reliability`, #247 → `dev`, draft | La zi cu `dev` (`ec5f779`); `ci` verde, `e2e` roșu (secretul CI), deci neverificat în browser. **Nu intră până nu sunt setate variabilele Turnstile pe Hostinger** (altfel ambele formulare răspund 503) |
-| Acest fișier și regula „cloud întâi” | cloud | `docs/status-board`, #243 → `main`, draft | `ci` verde, `e2e` roșu (secretul CI) |
+| Fiabilitate: Turnstile obligatoriu în producție, `/api/health` semnalează cheile lipsă, răspuns ieftin la scanere și la variante `/_ipx` necerute, salvare sau email | local | `fix/reliability`, #247 → `dev`, draft | La zi cu `dev` (2026-12-27); prima rulare `e2e` reală e pe `11eb5ab`. **Nu intră până nu sunt setate variabilele Turnstile pe Hostinger** (altfel ambele formulare răspund 503) |
 
-Intrate pe `main` din 2026-12-11: #237, #239–#242, #245, #246 și #250 (lotul #236, #248, #249).
-Toate cu `e2e` roșu (secretul CI), deci nimic din ele nu e verificat de testele de browser.
+Intrate pe `main` din 2026-12-11: #237, #239–#243, #245, #246, #250 (lotul #236, #248, #249) și #252 (#251).
+Din #251, `e2e` pornește un Supabase local din migrații și nu mai citește proiectul de producție: 181 de teste
+trec, 4 sunt sărite (noutăți publicate și un proiect draft, care lipsesc din baza de test).
 
 Închis fără merge pe 2026-12-27: #235 (Gate Runner), înlocuit de #249; branch-ul e șters.
 
@@ -28,10 +28,7 @@ despachetate lângă ele.
 Lucruri pe care sesiunea cloud nu le poate face: nu are acces la setările GitHub, la panourile
 Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
 
-- **Secretul CI (blochează toate PR-urile):** în GitHub → Settings → Secrets and variables →
-  Actions, `NUXT_PUBLIC_SUPABASE_ANON_KEY` primește cheia publică nouă (`sb_publishable_…`, aceeași
-  ca în Hostinger). Neschimbat la 2026-12-27 (log-ul e2e de pe #243): `Legacy API keys are disabled`, deci
-  `/api/projects` dă 500 și paginile cad. Apoi „Re-run failed jobs” pe PR-urile deschise și pe `main`.
+- **Secretul CI:** nu mai e necesar din #251. Secretele `NUXT_PUBLIC_SUPABASE_*` din GitHub se pot șterge.
 - **Copertele de prezentare pe site (cheile Supabase noi):** cele 7 coperte 1600×900 din portofoliu
   (13.11) sunt deja pe R2 (`media.codepedia.md/<slug>/cover/<slug>-prezentare-coperta-1600x900.png`), dar
   rândurile din `projects` arată încă capturile vechi. `.env` local are cheile legacy, dezactivate (401).

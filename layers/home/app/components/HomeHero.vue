@@ -120,6 +120,7 @@ if (import.meta.client && phrases.length > 1) {
         <QualifierCta variant="signal" fallback-href="#contact">{{ t('home.hero.ctaPrimary') }}</QualifierCta>
         <AppButton href="#servicii" variant="outline">{{ t('home.hero.ctaSecondary') }}</AppButton>
       </div>
+      <p class="mb-0 mt-4 max-w-[58ch] text-sm text-muted text-pretty">{{ t('home.hero.priceNote') }}</p>
     </SiteSection>
     <div class="container-site pb-[clamp(36px,4.5vw,56px)]">
       <div class="grid grid-fit-safe-320 gap-4">
