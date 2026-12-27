@@ -4,20 +4,20 @@ Puntea dintre sesiunile Claude Code (regula „cloud întâi” din `CLAUDE.md`)
 cloud; sesiunile locale lucrează doar la nevoie. O sesiune care începe sau termină o sarcină
 actualizează acest fișier în PR-ul sarcinii.
 
-Actualizat: 2026-12-21.
+Actualizat: 2026-12-27.
 
 ## In progress
 
 | Ce | Cine | Branch / PR | Stare |
 |---|---|---|---|
-| Oferta -10% cu captare de lead-uri și statistici | cloud | `feat/offer-discount`, #244 → `dev`, draft | `ci` verde, `e2e` roșu (secretul CI) |
-| Cache fără parametrii străini din URL, `security.txt`, manifest, comutator de limbă | cloud | `branch/blissful-franklin-fej6af`, #236 → `dev`, draft | `ci` verde, `e2e` roșu (secretul CI). Păstrează comutatorul de limbă (decizia proprietarului, 2026-12-11) |
-| Politica de confidențialitate Gate Runner | adry999 | `feat/gate-runner-privacy`, #235 → `dev` | `ci` verde, `e2e` roșu (secretul CI); ultima rulare 2026-11-30 |
-| Fiabilitate: Turnstile obligatoriu în producție, `/api/health` semnalează cheile lipsă, răspuns ieftin la scanere și la variante `/_ipx` necerute, salvare sau email | local | `fix/reliability`, #247 → `dev`, draft | `ci` verde, `e2e` în curs (va pica pe secretul CI). Necomis din 2026-11-05, salvat și adus la zi cu `main` pe 2026-12-21; testele unitare atinse 48/48. **Nu intră până nu sunt setate variabilele Turnstile pe Hostinger** (altfel ambele formulare răspund 503) |
+| Oferta -10% cu captare de lead-uri și statistici | cloud | `feat/offer-discount`, #244 → `dev`, draft | Conflicte cu `dev`. Așteaptă decizia proprietarului: se face oferta sau nu |
+| Fiabilitate: Turnstile obligatoriu în producție, `/api/health` semnalează cheile lipsă, răspuns ieftin la scanere și la variante `/_ipx` necerute, salvare sau email | local | `fix/reliability`, #247 → `dev`, draft | La zi cu `dev` (`ec5f779`); `ci` verde, `e2e` roșu (secretul CI), deci neverificat în browser. **Nu intră până nu sunt setate variabilele Turnstile pe Hostinger** (altfel ambele formulare răspund 503) |
 | Acest fișier și regula „cloud întâi” | cloud | `docs/status-board`, #243 → `main`, draft | `ci` verde, `e2e` roșu (secretul CI) |
 
-Intrate pe `main` din 2026-12-11: #237, #239–#242, #245, #246. Toate cu `e2e` roșu (secretul CI),
-deci `CI` pe `main` e roșu din 2026-12-11.
+Intrate pe `main` din 2026-12-11: #237, #239–#242, #245, #246 și #250 (lotul #236, #248, #249).
+Toate cu `e2e` roșu (secretul CI), deci nimic din ele nu e verificat de testele de browser.
+
+De închis: #235 (Gate Runner), înlocuit de #249, deja pe `main`.
 
 Curățenia din 2026-12-21: șterse `feat/oferta-10` (identic cu #244) și `fix/persistent-swr-cache` (#163,
 commitul rămas era deja pe `main`); `dev` local adus la zi; arhivele din `assets/proiecte-portfolio/`
@@ -46,9 +46,12 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
   de pe asfactorum.com); `asfactorum` (site-ul static, înlocuit) rămâne draft. Înainte: textul primește
   paginile pe tipuri de lucrare apărute după 21.10 (`/hale-metalice`, `/scari-metalice` etc.) și se verifică
   baza din Constanța, care nu mai apare pe homepage-ul live. Cere cheile Supabase noi sau admin-ul.
-- **Release spre producție:** `production` n-a mai primit nimic din 2026-11-16 (98 de commituri în urma
-  lui `main`), deci #230–#246 nu sunt publicate. După ce `main` e verde: PR `main` → `production`
-  (`docs/DEPLOY_HOSTINGER.md`), redeploy pe rând pe cele două aplicații.
+- **Release spre producție:** `production` n-a mai primit nimic din 2026-11-16 (122 de commituri în urma
+  lui `main`). După ce `main` e verde: backup, migrarea de la #232, PR `main` → `production`
+  (`docs/DEPLOY_HOSTINGER.md`), redeploy pe rând pe cele două aplicații, apoi o salvare din admin ca să se
+  golească cache-ul pe ambele domenii.
+- **SwissCars:** `case-studies/swisscars/swisscars-car.jpg` lipsește de pe R2 și dă 404 pe pagina proiectului.
+  Trebuie reîncărcată din admin sau înlocuită.
 - **Cloudflare, zona `codepedia.md`:** Speed Brain pe Off (răspunde 503 la preîncărcările din
   `/_nuxt/`) și JavaScript Detections pe Off (scriptul injectat e blocat de CSP).
 - **Cloudflare, zona `codepedia.studio`:** Web Analytics pe Off, sau adăugat în CSP (acum e blocat
@@ -61,4 +64,4 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
 - **Gmail:** „Send mail as” pentru adresa de contact `.studio`, prin SMTP-ul Resend.
 - **Resend:** revocarea cheii cu acces complet folosite la configurare.
 - **Dependabot:** token-ul `gh` local primește 403 pe alerte, iar repo-ul n-are `.github/dependabot.yml`
-  și nici pas de audit în CI. `npm audit` pe lock: 0 vulnerabilități pe `main` și `dev` (2026-12-21).
+  și nici pas de audit în CI. `npm audit` pe lock: 0 vulnerabilități pe `main` (2026-12-27).
