@@ -10,14 +10,15 @@ Actualizat: 2026-12-27.
 
 | Ce | Cine | Branch / PR | Stare |
 |---|---|---|---|
-| Oferta -10% cu captare de lead-uri și statistici | cloud | `feat/offer-discount`, #244 → `dev`, draft | Conflicte cu `dev`. Așteaptă decizia proprietarului: se face oferta sau nu |
-| Fiabilitate: Turnstile obligatoriu în producție, `/api/health` semnalează cheile lipsă, răspuns ieftin la scanere și la variante `/_ipx` necerute, salvare sau email | local | `fix/reliability`, #247 → `dev`, draft | La zi cu `dev` (2026-12-27); prima rulare `e2e` reală e pe `11eb5ab`. **Nu intră până nu sunt setate variabilele Turnstile pe Hostinger** (altfel ambele formulare răspund 503) |
+| Fiabilitate: Turnstile obligatoriu în producție, `/api/health` semnalează cheile lipsă, răspuns ieftin la scanere și la variante `/_ipx` necerute, salvare sau email | local | `fix/reliability`, #247 → `dev`, draft | La zi cu `dev` (2026-12-27); `ci` și `e2e` verzi pe `11eb5ab`. **Nu intră până nu sunt setate variabilele Turnstile pe Hostinger** (altfel ambele formulare răspund 503) |
 
 Intrate pe `main` din 2026-12-11: #237, #239–#243, #245, #246, #250 (lotul #236, #248, #249) și #252 (#251).
 Din #251, `e2e` pornește un Supabase local din migrații și nu mai citește proiectul de producție: 181 de teste
 trec, 4 sunt sărite (noutăți publicate și un proiect draft, care lipsesc din baza de test).
 
-Închis fără merge pe 2026-12-27: #235 (Gate Runner), înlocuit de #249; branch-ul e șters.
+Închise fără merge pe 2026-12-27: #235 (Gate Runner), înlocuit de #249, și #244 (oferta -10%), la
+decizia proprietarului: oferta nu se face deocamdată. Ambele branch-uri sunt șterse; #244 se poate reface din
+pagina PR-ului („Restore branch”).
 
 Curățenia din 2026-12-21: șterse `feat/oferta-10` (identic cu #244) și `fix/persistent-swr-cache` (#163,
 commitul rămas era deja pe `main`); `dev` local adus la zi; arhivele din `assets/proiecte-portfolio/`
@@ -43,7 +44,7 @@ Cloudflare, Hostinger, Supabase, Resend și Gmail, nici la PC.
   de pe asfactorum.com); `asfactorum` (site-ul static, înlocuit) rămâne draft. Înainte: textul primește
   paginile pe tipuri de lucrare apărute după 21.10 (`/hale-metalice`, `/scari-metalice` etc.) și se verifică
   baza din Constanța, care nu mai apare pe homepage-ul live. Cere cheile Supabase noi sau admin-ul.
-- **Release spre producție:** `production` n-a mai primit nimic din 2026-11-16 (122 de commituri în urma
+- **Release spre producție:** `production` n-a mai primit nimic din 2026-11-16 (138 de commituri în urma
   lui `main`). După ce `main` e verde: backup, migrarea de la #232, PR `main` → `production`
   (`docs/DEPLOY_HOSTINGER.md`), redeploy pe rând pe cele două aplicații, apoi o salvare din admin ca să se
   golească cache-ul pe ambele domenii.
